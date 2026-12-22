@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Layoff Layover storyboard</title>
+<style>
+:root { --paper:#f7f2e8; --ink:#231f1a; --muted:#6b635a; --line:#d9cfbf; --card:#fffdf8; --link:#9e2a2b; --good:#2c6b45; --bad:#9e2a2b; --earned:#8a5a00; color-scheme: light dark; }
+@media (prefers-color-scheme: dark) { :root { --paper:#1b1916; --ink:#eee6d8; --muted:#a59b8d; --line:#3a352e; --card:#24211d; --link:#e07a76; --good:#7fc79a; --bad:#e58a86; --earned:#e8b65a; } }
+* { box-sizing: border-box; }
+html { scroll-padding-top: 64px; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; padding-bottom: 96px; }
+main, header.top { max-width: 1080px; margin: 0 auto; padding: 0 16px; }
+header.top { padding-top: 32px; }
+h1 { font-size: 2.1rem; line-height: 1.15; margin: 0 0 8px; }
+header.top p { max-width: 62ch; margin: 0 0 12px; }
+nav { position: sticky; top: 0; z-index: 2; background: var(--paper); border-bottom: 1px solid var(--line); }
+nav div { max-width: 1080px; margin: 0 auto; padding: 0 16px; display: flex; overflow-x: auto; scrollbar-width: none; }
+nav a { flex: none; padding: 14px 14px 12px 0; margin-right: 10px; color: var(--link); font-weight: 600; text-decoration: none; white-space: nowrap; }
+h2 { font-size: 1.5rem; margin: 48px 0 16px; }
+article { background: var(--card); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; margin-bottom: 28px; display: grid; grid-template-columns: 1fr; }
+.art { display: grid; background: #2a2230; gap: 2px; align-content: start; }
+.art svg { display: block; width: 100%; height: auto; }
+.text, .decisions { padding: 18px 20px; min-width: 0; }
+.time { margin: 0; color: var(--muted); font-size: .9rem; }
+h3 { font-size: 1.35rem; margin: 2px 0 8px; line-height: 1.25; }
+h4 { font-size: 1rem; margin: 18px 0 8px; }
+.beat { margin: 0 0 12px; }
+.changed { margin: 0 0 12px; padding: 10px 12px; background: var(--paper); border-radius: 8px; font-size: .92rem; }
+.line { margin: 0 0 8px; }
+.line b { margin-right: 4px; }
+dl { margin: 14px 0 0; font-size: .92rem; }
+dt { font-weight: 700; } dd { margin: 0 0 8px; color: var(--muted); }
+.decisions { border-top: 1px solid var(--line); display: grid; gap: 8px 28px; }
+.decision ul { list-style: none; margin: 0 0 10px; padding: 0; }
+.decision li { padding: 9px 0; border-top: 1px solid var(--line); }
+.label { display: block; font-weight: 600; }
+.label em { font-style: normal; font-size: .82rem; font-weight: 700; }
+.earned em { color: var(--earned); } .reckless em { color: var(--bad); }
+.leads { display: block; color: var(--muted); font-size: .92rem; }
+.fxs { display: flex; flex-wrap: wrap; gap: 2px 14px; font-size: .84rem; font-variant-numeric: tabular-nums; margin-top: 2px; }
+.up { color: var(--good); } .down { color: var(--bad); }
+.fb { border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; min-width: 0; }
+.picks { display: flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.picks label { position: relative; cursor: pointer; }
+.picks input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.picks span { display: block; padding: 10px 14px; min-height: 44px; font-weight: 600; }
+.picks label + label { border-left: 1px solid var(--line); }
+.picks input:checked + span { background: var(--link); color: var(--card); }
+.picks input:focus-visible + span, :is(a, button, .note, textarea):focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
+.note, textarea { font: inherit; color: inherit; background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 9px 12px; }
+.note { flex: 1 1 200px; min-width: 0; min-height: 44px; }
+.ask { display: block; margin-top: 16px; } .ask span { display: block; font-weight: 600; margin-bottom: 6px; }
+textarea { width: 100%; resize: vertical; }
+.bar { position: fixed; inset: auto 0 0 0; background: var(--card); border-top: 1px solid var(--line); padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); z-index: 3; }
+.bar div { max-width: 1048px; margin: 0 auto; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.bar p { margin: 0; flex: 1 1 90px; font-size: .92rem; }
+button { font: inherit; font-weight: 700; min-height: 48px; padding: 0 18px; border-radius: 8px; border: 0; background: var(--link); color: var(--card); cursor: pointer; }
+#out { max-width: 1048px; margin: 10px auto 0; display: block; max-height: 40vh; }
+[hidden] { display: none !important; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+@media (min-width: 860px) {
+  article { grid-template-columns: 1.15fr 1fr; }
+  .decisions { grid-column: 1 / -1; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>Layoff Layover storyboard, second draft</h1>
+  <p>Get home from San Francisco in time to see June, four, be the angel in the church Christmas pageant. Scenes that changed after your feedback say what changed. Pick keep, change or cut where you want something different, then copy your feedback and paste it into the chat. Anything you leave blank counts as “no comment”.</p>
+</header>
+<nav aria-label="Acts"><div><!--NAV--></div></nav>
+<main><!--BODY--></main>
+<div class="bar">
+  <div><p id="count" aria-live="polite"></p><button id="copy" type="button">Copy my feedback</button></div>
+  <textarea id="out" rows="8" readonly hidden aria-label="Your feedback as text"></textarea>
+</div>
+<script>
+const KEY = "layoff-layover-storyboard-2";
+let saved = {};
+try { saved = JSON.parse(localStorage.getItem(KEY)) || {}; } catch {}
+const boxes = [...document.querySelectorAll(".fb")], asks = [...document.querySelectorAll(".ask textarea")];
+for (const b of boxes) {
+  const v = saved[b.dataset.key] || {};
+  if (v.pick) { const r = [...b.querySelectorAll("input[type=radio]")].find((x) => x.value === v.pick); if (r) r.checked = true; }
+  b.querySelector(".note").value = v.note || "";
+}
+for (const a of asks) a.value = (saved[a.dataset.key] || {}).note || "";
+function read() {
+  const all = {};
+  for (const b of boxes) {
+    const pick = b.querySelector("input:checked")?.value || "", note = b.querySelector(".note").value.trim();
+    if (pick || note) all[b.dataset.key] = { pick, note, name: b.dataset.name };
+  }
+  for (const a of asks) if (a.value.trim()) all[a.dataset.key] = { note: a.value.trim(), name: a.dataset.name };
+  return all;
+}
+function update() {
+  const all = read();
+  try { localStorage.setItem(KEY, JSON.stringify(all)); } catch {}
+  document.getElementById("count").textContent = `${Object.keys(all).length} of ${boxes.length + asks.length} answered`;
+}
+document.addEventListener("input", (e) => { if (e.target.id !== "out") update(); });
+update();
+document.getElementById("copy").addEventListener("click", async () => {
+  const lines = Object.entries(read()).map(([k, v]) => `[${k}] ${v.name}: ${[v.pick, v.note].filter(Boolean).join(" - ")}`);
+  const text = lines.length ? "Storyboard feedback\n" + lines.join("\n") : "";
+  const out = document.getElementById("out"), count = document.getElementById("count");
+  if (!text) { count.textContent = "Nothing to copy yet. Pick keep, change or cut on a scene first."; return; }
+  out.value = text; out.hidden = false; out.select();
+  try { await navigator.clipboard.writeText(text); count.textContent = "Copied. Paste it into the chat."; }
+  catch { count.textContent = "Copy the text below, then paste it into the chat."; }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,138 @@
+{
+  "id": "night-watch",
+  "act": 4,
+  "title": "The night watch",
+  "time": "Wed, Dec 23 · 11:20 pm",
+  "beat": "Cots are gone. Strangers pass coats and crackers down the row. In Detroit, Ms. Loretta starts a carol by the stopped tram and people join in; in Chicago, Walt has found the chapel. Chip asks what being tired feels like. At 1 am you're still awake, and so is Sam.",
+  "lines": [
+    {
+      "who": "Ms. Loretta",
+      "line": "Somebody take the tune. I only know the part underneath."
+    },
+    {
+      "who": "Chip",
+      "line": "What does being tired feel like? I have been thinking about the hug."
+    },
+    {
+      "who": "Sam",
+      "line": "I can't sleep either. You don't have to say anything good. Just stay on."
+    },
+    {
+      "who": "Jordan",
+      "line": "You do my review."
+    }
+  ],
+  "family": "Sam calls at 1 am from the edge of June's bed, June's fever finally coming down, and wants company rather than solutions.",
+  "motif": "The night watch: people with no room keep each other warm and fed in the dark, and Chip, who can't be tired or cold, asks about it.",
+  "callbacks": "Pays off June's \"Then how does it hug people?\" (Act 2) and Sam's \"I need you here\" (Act 3), and sets up how Sam greets you in Act 5.",
+  "decisions": [
+    {
+      "prompt": "Where do you sleep?",
+      "options": [
+        {
+          "label": "Take the hotel's last cancelled room",
+          "leads": "A bed, a shower and a door that shuts. The bar downstairs is open, and Jordan is stranded here too.",
+          "fx": {
+            "spirits": 15,
+            "money": -160
+          },
+          "kind": "normal"
+        },
+        {
+          "label": "Spend your airline miles on the room",
+          "leads": "Only if you still have them. Same bed, same bar, and eight years of loyalty gone by checkout.",
+          "fx": {
+            "spirits": 15
+          },
+          "kind": "normal"
+        },
+        {
+          "label": "Stay on the floor with everyone else",
+          "leads": "Your back objects. A stranger spreads his coat over your feet, and you pass your crackers along.",
+          "fx": {
+            "spirits": -5
+          },
+          "kind": "normal"
+        },
+        {
+          "label": "Find the friend you made today",
+          "leads": "Sing the tune over Ms. Loretta's alto by the tram, or sit up with Walt in the airport chapel. Strangers bring coats and soup.",
+          "fx": {
+            "spirits": 15,
+            "family": 5
+          },
+          "kind": "earned"
+        }
+      ]
+    },
+    {
+      "prompt": "1 am. Sam is calling.",
+      "options": [
+        {
+          "label": "Pick up, and just listen",
+          "leads": "The furnace, the fever, the eleven days. You fix nothing. She falls asleep with the line open.",
+          "fx": {
+            "family": 15,
+            "spirits": 5
+          },
+          "kind": "normal"
+        },
+        {
+          "label": "Pick up, and explain how hard your day was",
+          "leads": "Every word is true. “Okay,” says Sam, and the call lasts two minutes.",
+          "fx": {
+            "family": -15,
+            "spirits": -5
+          },
+          "kind": "normal"
+        },
+        {
+          "label": "Let it ring. You need the sleep.",
+          "leads": "You sleep. In the morning there's a voicemail, forty seconds long, mostly the furnace.",
+          "fx": {
+            "family": -10,
+            "spirits": 10
+          },
+          "kind": "normal"
+        },
+        {
+          "label": "Stay at the hotel bar, and move your stool closer to Jordan's",
+          "leads": "Only in the hotel, and only if still employed. Jordan goes quiet. This opens the warning.",
+          "fx": {},
+          "kind": "reckless"
+        }
+      ]
+    },
+    {
+      "prompt": "Sam's photo lights up your phone. “You do my review,” says Jordan.",
+      "options": [
+        {
+          "label": "Apologize, leave, and call Sam back from the hallway",
+          "leads": "Jordan nods and doesn't make it easier. Sam picks up on the first ring. You listen.",
+          "fx": {
+            "spirits": -15,
+            "family": 5
+          },
+          "kind": "normal"
+        },
+        {
+          "label": "Apologize, leave, and ask Dana to take over Jordan's review",
+          "leads": "You write down what you did, without adjectives. Dana replies at six: “Thank you for telling me.”",
+          "fx": {
+            "spirits": -10,
+            "job": -15
+          },
+          "kind": "normal"
+        },
+        {
+          "label": "Order another round and press on",
+          "leads": "Dead end. Jordan leaves and reports it, and is believed. You're fired by morning and divorced by summer.",
+          "fx": {},
+          "kind": "reckless"
+        }
+      ]
+    }
+  ],
+  "question": "Should June hear Ms. Loretta sing, over the phone at 1 am, or is that moment only for you and Sam?",
+  "changed": "Ms. Loretta sings here. Marisol's break room went with Denver. The couple with the baby get the first free hotel room; yours is the second."
+}

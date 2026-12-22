@@ -1,0 +1,72 @@
+{
+  "id": "detroit",
+  "act": 3,
+  "title": "Who drives it?",
+  "time": "Wed, Dec 23 · 2:40 pm",
+  "beat": "You land in Detroit. Every seat on the mile-long concourse is taken until Ms. Loretta moves her hat box to make room. She hums Motown, alto part only. June calls, hoarse, and hears the red tram go by overhead.",
+  "lines": [
+    {
+      "who": "June",
+      "line": "“Who drives it?” Nobody, you say. She thinks. “That's sad for it.”"
+    },
+    {
+      "who": "Ms. Loretta",
+      "line": "“I gave them thirty-four years. They gave me a clock.”"
+    },
+    {
+      "who": "Ms. Loretta",
+      "line": "“It runs four minutes slow. I leave it that way. It's my time now.”"
+    }
+  ],
+  "family": "June calls feverish from the couch, wearing the halo, while Sam in the background asks the urgent care line how long the wait is.",
+  "motif": "No room at the inn: every seat is taken, and one stranger moves her hat box so there's room for you.",
+  "callbacks": "Pays off Chip's “I have never been in a room” with another worker nobody sees, and sets up Sam's trip to urgent care and Loretta's carols in the night watch, where she is stranded with you.",
+  "decisions": [
+    {
+      "prompt": "You have forty minutes in Detroit. What are they for?",
+      "options": [
+        {
+          "label": "Buy two coney dogs, and give one to Ms. Loretta",
+          "leads": "Chili, mustard, onions. She explains the two rival coney shops downtown and won't say which is hers. You feel human again.",
+          "fx": {
+            "spirits": 10,
+            "money": -14
+          },
+          "kind": "normal"
+        },
+        {
+          "label": "Ride the tram end to end with June on video",
+          "leads": "June waves at the empty cab so it won't be lonely. Sam gets ten minutes to sit down. Dana's message waits.",
+          "fx": {
+            "family": 15,
+            "spirits": 5,
+            "job": -5
+          },
+          "kind": "normal"
+        },
+        {
+          "label": "“Later, bug.” Open the laptop and get ahead on work",
+          "leads": "You clear nineteen tickets before the list locks. June tells Sam, “The train's working too.”",
+          "fx": {
+            "job": 10,
+            "family": -10,
+            "spirits": -5
+          },
+          "kind": "normal"
+        },
+        {
+          "label": "Ask Ms. Loretta to teach June the alto part",
+          "leads": "They hum together, one hoarse, one low. Loretta's niece at the rebooking desk finds you an earlier flight.",
+          "fx": {
+            "family": 10,
+            "spirits": 5,
+            "time": -1
+          },
+          "kind": "earned"
+        }
+      ]
+    }
+  ],
+  "question": "Anything else you want from Ms. Loretta later on?",
+  "changed": "Ms. Loretta is stranded too, so you meet her again in the night watch."
+}

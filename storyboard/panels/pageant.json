@@ -1,0 +1,65 @@
+{
+  "id": "pageant",
+  "act": 5,
+  "title": "Fear not",
+  "time": "Thu, Dec 24 · 5:52 pm",
+  "beat": "You slide into a pew in yesterday's clothes. Fourteen children are on stage: three kings in bath towels, shepherds, two sheep, and a row of angels with June in the middle of them. She finds you in the crowd and says her line. Mary, who is seven, lays the baby in the manger.",
+  "lines": [
+    {
+      "who": "Sam",
+      "line": "“You're soaked,” she whispers, and makes room."
+    },
+    {
+      "who": "June",
+      "line": "“Fear not!” The shepherds, who had been fine, jump."
+    },
+    {
+      "who": "Pastor",
+      "line": "“And they shall call His name Emmanuel, which means, God with us.”"
+    },
+    {
+      "who": "June, in the pew, with the wooden baby from her pocket",
+      "line": "“You came yourself. You can hold Him till we get home.”"
+    },
+    {
+      "who": "Chip",
+      "line": "“I have the whole livestream. What was it like to be there?” (Chip's ending only)"
+    }
+  ],
+  "family": "Close, Sam leans on your shoulder and June climbs into your lap; strained, Sam takes your hand without looking at you; distant, she keeps a hymnal's width between you, and June still says “You came yourself.”",
+  "motif": "God with us: a crowd of children fill the manger that has been empty since Act 1, and the name is said aloud once, by the pastor, with nobody explaining it.",
+  "callbacks": "Pays off June's “He didn't just call. Are you coming yourself?”, the wooden baby waiting in her pocket, Chip's “I have never been in a room”, and Sam's “I need you here.”",
+  "decisions": [
+    {
+      "prompt": "Which ending you get",
+      "options": [
+        {
+          "label": "Front row",
+          "leads": "On time, still employed. Dana calls during “Silent Night”. The phone buzzes in your wet coat; June's halo is on your head.",
+          "fx": {},
+          "kind": "normal"
+        },
+        {
+          "label": "Laid off, landed",
+          "leads": "On time, laid off. Nowhere to be on Monday. June sleeps on you while someone puts the candles out, one by one.",
+          "fx": {},
+          "kind": "normal"
+        },
+        {
+          "label": "You quit first",
+          "leads": "On time, and you resigned last night in two sentences. Dana's reply waits, unread, in your pocket. June waves at the snow.",
+          "fx": {},
+          "kind": "normal"
+        },
+        {
+          "label": "Chip gets laid off",
+          "leads": "On time, employed; you taught Chip and it wrote your case. You answer its last question with June asleep beside you.",
+          "fx": {},
+          "kind": "normal"
+        }
+      ]
+    }
+  ],
+  "question": "Should one other child get a small moment, such as a sheep who waves at everybody, or is June's line enough?",
+  "changed": "The whole Sunday school is on stage now: Mary, Joseph, shepherds, kings, sheep and a row of angels. June is one of the angels. Mary lays the baby in the manger, and June brings you the wooden baby from her own stable afterwards."
+}

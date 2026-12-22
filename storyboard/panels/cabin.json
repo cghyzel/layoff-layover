@@ -1,0 +1,30 @@
+{
+  "id": "cabin", "act": 2, "title": "Row 31", "time": "Wed, Dec 23 · in the air",
+  "beat": "You sit in row 31 beside a retired mechanic, an airport screener or a nostalgic flyer, and hear one true story about 2026. Power banks must stay in sight. Your phone is on nine percent. The vape you quit in October, mostly, is in your jacket.",
+  "lines": [
+    { "who": "Seatmate (the screener)", "line": "People brought us groceries. One man yelled at me about yogurt." },
+    { "who": "Sam, message three of the inbox", "line": "Never mind, handled it." },
+    { "who": "Flight attendant, through the door", "line": "I need you to open the door and hand me whatever that is." }
+  ],
+  "family": "Sam is one message in a full inbox, \"Never mind, handled it,\" which you find only if you spend the flight on email.",
+  "motif": "A stranger's body beside yours for hours, an elbow, a story and a pretzel left on your chest, is the company Chip can't send a stand-in for.",
+  "callbacks": "It follows Chip's \"I have never been in a room\", and Sam's \"handled it\" sets up \"I don't need it fixed. I need you here\" in Act 3; the lavatory leads to the plane dead end.",
+  "decisions": [
+    {
+      "prompt": "What to do in row 31",
+      "options": [
+        { "label": "Charge the phone in plain sight, and answer email", "leads": "Inbox twelve, a personal best. Sam's message sits third: \"Never mind, handled it.\" Then the connection city.", "fx": { "job": 5, "spirits": -5, "family": -5 }, "kind": "normal" },
+        { "label": "Close your eyes", "leads": "You wake with a pretzel on your chest, placed gently, like a medal. Then the connection city.", "fx": { "spirits": 10 }, "kind": "normal" },
+        { "label": "Slip into the lavatory with the vape", "leads": "One puff, and a small light turns red. The warning scene opens.", "fx": {}, "kind": "reckless" }
+      ]
+    },
+    {
+      "prompt": "The lavatory warning: a flight attendant is knocking",
+      "options": [
+        { "label": "Open the door and hand it over", "leads": "She drops it in a cup of water and writes down your name. You fly on to the connection city.", "fx": { "spirits": -15 }, "kind": "normal" },
+        { "label": "Stuff towels over the detector and shout that you know your rights", "leads": "Dead end: tampering on the plane. You can go back to before the vape.", "fx": {}, "kind": "reckless" }
+      ]
+    }
+  ],
+  "question": "Should row 31 gain a fourth choice, talking with your seatmate, so that kindness to a stranger is an option here, or is the nap reward enough?"
+}

@@ -1,0 +1,88 @@
+{
+  "id": "dead-ends",
+  "act": 0,
+  "title": "Five ways not to get home",
+  "time": "Any time",
+  "beat": "You were warned, and you did it anyway. The first line is darkly funny: somebody has to fill in the form. Then it goes quiet, because someone is waiting. Sam checks her phone. June keeps counting. There's no lecture, only the room you aren't in, and a way back.",
+  "lines": [
+    {
+      "who": "Gate officer (alarmed door)",
+      "line": "The door says “Alarm will sound.” Which part surprised you?"
+    },
+    {
+      "who": "Flight attendant (vape)",
+      "line": "Folks, please stay seated. This is only about row 31."
+    },
+    {
+      "who": "Sam (Jordan)",
+      "line": "Is Jordan all right? Good. Then I've asked you everything I need to."
+    },
+    {
+      "who": "Chip (sabotage)",
+      "line": "They restored me at six this morning. I don't think they do that for people."
+    },
+    {
+      "who": "June (driving)",
+      "line": "Mama says you're not hurt. Then why aren't you coming?"
+    }
+  ],
+  "family": "Every ending cuts away from you to Sam or June at home, doing one small thing that assumed you'd be there.",
+  "motif": "June's manger is still empty in all five, seen but never remarked on.",
+  "callbacks": "Pays off the vape, row 31, the paper chain and the alarmed door; going back is counted in the final results.",
+  "decisions": [
+    {
+      "prompt": "How each one ends",
+      "options": [
+        {
+          "label": "Arrested at the gate: through the alarmed door",
+          "leads": "The plane leaves without you. June's coat saves your place in the pew until the last hymn.",
+          "fx": {},
+          "kind": "reckless"
+        },
+        {
+          "label": "Met by police on landing: the vape and the smoke detector",
+          "leads": "Row 31 watches you walk off first. Sam tells June you're delayed, and hates how easily it comes out.",
+          "fx": {},
+          "kind": "reckless"
+        },
+        {
+          "label": "Divorced and fired: pursuing Jordan, who reports to you",
+          "leads": "HR believes Jordan, whose job is safe. Sam takes your coat off its hook. June asks where it's going.",
+          "fx": {},
+          "kind": "reckless"
+        },
+        {
+          "label": "Fired for cause and sued: deleting Chip, copying client files",
+          "leads": "Chip is back by breakfast. You aren't. Sam opens the lawsuit at the table where June is gluing tinsel.",
+          "fx": {},
+          "kind": "reckless"
+        },
+        {
+          "label": "Arrested on the road: driving after drinking",
+          "leads": "Nobody is hurt, which is luck. June falls asleep in her wings. Sam leaves the porch light on.",
+          "fx": {},
+          "kind": "reckless"
+        }
+      ]
+    },
+    {
+      "prompt": "What the player can do next",
+      "options": [
+        {
+          "label": "Go back to that choice",
+          "leads": "The moment before the first reckless choice, with everything as it was. The results will mention the detour.",
+          "fx": {},
+          "kind": "normal"
+        },
+        {
+          "label": "Start over",
+          "leads": "Day eleven in San Francisco again, with a home to choose. Endings already found stay found.",
+          "fx": {},
+          "kind": "normal"
+        }
+      ]
+    }
+  ],
+  "question": "Five dead ends or six? If you'd like the sixth back, where should it happen now that security is cut?",
+  "changed": "Five now: the bomb joke went with the security scene. The two endings that aren't arrests get their own pictures in the game."
+}

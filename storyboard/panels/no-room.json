@@ -1,0 +1,115 @@
+{
+  "id": "no-room",
+  "act": 3,
+  "title": "No room",
+  "time": "Wed, Dec 23 · 1:30 pm Pacific, and dark as evening outside",
+  "beat": "Snow closes the runways and the whole board turns red. Every hotel is full. At your gate, a young couple has made a nest of everyone's coats for their nine-day-old baby. The father is holding a cold bottle. One plane, two gates down, still has its lights on.",
+  "lines": [
+    {
+      "who": "Father",
+      "line": "He's nine days old. We were only supposed to be here forty minutes."
+    },
+    {
+      "who": "Mother",
+      "line": "I schedule crews for a living. Don't ask which plane goes first. Ask which one has pilots."
+    },
+    {
+      "who": "Sam",
+      "line": "June wants to know where the baby's sleeping. I said in coats. She says to tell them that's good."
+    }
+  ],
+  "family": "Sam texts from home, where June's ear is worse; June has questions about the baby, and if you spend the evening in a queue you let Sam's call ring out.",
+  "motif": "No room at the inn: full hotels, a newborn laid in borrowed coats under the one warm lamp, and strangers standing around him, with nobody remarking on it.",
+  "callbacks": "Echoes June's empty manger and the oversold plane in Act 2; sets up Sam's urgent-care call, the shared coats of the Act 4 night watch, and which flight you're on in Act 5.",
+  "decisions": [
+    {
+      "prompt": "Everything is cancelled. How do you get out?",
+      "options": [
+        {
+          "label": "Forget the board. Find the father some hot water for that bottle.",
+          "leads": "A closed café's cleaner fills a cup. The mother finds you the first plane that will actually have a crew.",
+          "fx": {
+            "spirits": 10,
+            "time": -1
+          },
+          "kind": "earned"
+        },
+        {
+          "label": "Rebook in the app. The storm waiver makes it free.",
+          "leads": "Four taps, no charge. The app picks a later flight and calls it good news.",
+          "fx": {
+            "time": 1
+          },
+          "kind": "normal"
+        },
+        {
+          "label": "Queue two hours for a human being",
+          "leads": "You keep your place in the morning. Sam calls when you're ninth in line, and you let it ring.",
+          "fx": {
+            "spirits": -10,
+            "family": -5
+          },
+          "kind": "normal"
+        },
+        {
+          "label": "Do nothing. Sit down, and go on standby.",
+          "leads": "Your feet stop hurting. By the time you look up, you're number 63 on the list.",
+          "fx": {
+            "spirits": 5,
+            "time": 2
+          },
+          "kind": "normal"
+        },
+        {
+          "label": "Take the cash refund and switch airlines (in Detroit, rent a car)",
+          "leads": "The refund is real but slow; the new seat, or the last car on the lot, costs money tonight.",
+          "fx": {
+            "money": -220,
+            "spirits": -5
+          },
+          "kind": "normal"
+        }
+      ]
+    },
+    {
+      "prompt": "One plane is still at its gate, behind an alarmed door",
+      "options": [
+        {
+          "label": "Let it go, and give the baby's nest your spare sweater",
+          "leads": "The plane sits there another hour, then its lights go off too. The story goes on to the deadline.",
+          "fx": {
+            "spirits": 5
+          },
+          "kind": "normal"
+        },
+        {
+          "label": "Run for it. The jet bridge is still attached.",
+          "leads": "Opens the warning: a red bar, a sign about the alarm, and an agent saying, “Please don't.”",
+          "fx": {},
+          "kind": "reckless"
+        }
+      ]
+    },
+    {
+      "prompt": "The warning: a red bar, and an agent saying “Please don’t”",
+      "options": [
+        {
+          "label": "Take your hand off the bar and step back",
+          "leads": "The agent breathes out. You walk back past everyone who watched you run.",
+          "fx": {
+            "spirits": -10
+          },
+          "kind": "normal"
+        },
+        {
+          "label": "Push",
+          "leads": "Dead end. The alarm wakes the baby, the plane never moves, and you're arrested. You can go back.",
+          "fx": {},
+          "kind": "reckless"
+        }
+      ]
+    }
+  ],
+  "question": "Should helping with the bottle win you the first plane out, or only lift your spirits, so the kindness never looks like a trade?",
+  "changed": "The couple and their baby are white. The picture is redrawn, here and at the gate in “After the pageant”."
+}

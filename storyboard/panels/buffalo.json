@@ -1,0 +1,110 @@
+{
+  "id": "buffalo",
+  "act": 5,
+  "title": "Four doors down",
+  "time": "Thu, Dec 24 · dusk",
+  "beat": "By plane or rental car, you reach the Buffalo terminal in lake-effect snow. Gus Pruitt, who lives four doors from you and whom you've never met, hands you half his beef on weck. People in football hats dig out strangers' cars, unasked. Then June calls from the church.",
+  "lines": [
+    {
+      "who": "Gus",
+      "line": "You're the blue door. Your wife shovels at six in the morning. Does my steps too. I never asked her."
+    },
+    {
+      "who": "Gus",
+      "line": "Sponge candy, for the angel. Can't mail it. It has to be carried in."
+    },
+    {
+      "who": "June",
+      "line": "Are you in the car? It doesn't sound like a car."
+    }
+  ],
+  "family": "June calls from the church hall in her wings with Sam holding the phone, and Gus knows Sam from the street better than he knows you.",
+  "motif": "God with us, in small: the candy only survives if somebody carries it there, and June says the manger is still empty.",
+  "callbacks": "Picks up June's “Are you coming yourself?” and the promise from Act 1, answers Act 3's “no room” with neighbours who make some, and puts sponge candy in your pocket for the pageant.",
+  "decisions": [
+    {
+      "prompt": "June asks if you're in the car",
+      "options": [
+        {
+          "label": "“Not yet, bug. I'm at the airport, and it's snowing hard.”",
+          "leads": "A long breath. “Okay. I'll look at the door.” Sam comes on: “Thank you for not saying ‘soon’.”",
+          "fx": {
+            "family": 10,
+            "spirits": -5
+          },
+          "kind": "normal"
+        },
+        {
+          "label": "“Almost, bug. I promise I'll be there.”",
+          "leads": "She announces it to three shepherds and a sheep. If you're late, June will let it go. Sam won't forget it.",
+          "fx": {
+            "family": 5,
+            "spirits": 5
+          },
+          "kind": "normal"
+        },
+        {
+          "label": "Tell her the truth, then practise “Fear not!” together, out loud, at baggage claim",
+          "leads": "She shouts it, you shout it, and the whole carousel shouts it back. June: “Who was that?” “Buffalo.”",
+          "fx": {
+            "family": 15,
+            "spirits": 5
+          },
+          "kind": "earned"
+        },
+        {
+          "label": "Let it ring, and run for the doors",
+          "leads": "You gain a few minutes. At the church, Sam tells June you must be driving, and hopes it's true.",
+          "fx": {
+            "family": -15,
+            "time": -1
+          },
+          "kind": "normal"
+        }
+      ]
+    },
+    {
+      "prompt": "The last stretch to the church",
+      "options": [
+        {
+          "label": "Pay the storm price for a rideshare",
+          "leads": "The quickest way, at a crawl down Genesee Street. The driver has football radio on, and you watch the clock.",
+          "fx": {
+            "money": -85
+          },
+          "kind": "normal"
+        },
+        {
+          "label": "Ride with Gus and his plow",
+          "leads": "Free, warm and slow. He clears every dark driveway, and tells you what your street did while you were away.",
+          "fx": {
+            "spirits": 10,
+            "family": 5,
+            "time": 1
+          },
+          "kind": "normal"
+        },
+        {
+          "label": "Grab a shovel and help dig out the stuck car",
+          "leads": "Twenty minutes, two wet feet, no names exchanged. The driver is going right past your church.",
+          "fx": {
+            "spirits": -5
+          },
+          "kind": "normal"
+        },
+        {
+          "label": "Two hot toddies to warm up, then a rental car",
+          "leads": "Warning: the clerk smells whiskey. Hand back the keys and lose time, or drive, be arrested, and miss everything.",
+          "fx": {
+            "spirits": -10,
+            "money": -30,
+            "time": 1
+          },
+          "kind": "reckless"
+        }
+      ]
+    }
+  ],
+  "question": "Should Gus be a neighbour you've never met because you're always away, or a stranger you'll never see again?",
+  "changed": "A broken promise is now something Sam remembers and June forgives."
+}

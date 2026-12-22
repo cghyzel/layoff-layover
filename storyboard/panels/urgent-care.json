@@ -1,0 +1,98 @@
+{
+  "id": "urgent-care",
+  "act": 3,
+  "title": "One page",
+  "time": "Wed, Dec 23 · 4:00 pm Pacific, one hour until the list locks",
+  "beat": "Dana needs one page by five: why you, and not Chip. Then Sam calls from urgent care. June is at 103. Every bed is taken, so they're on plastic chairs. It's only the ear, the nurse says. June has told the nurse to fear not.",
+  "lines": [
+    {
+      "who": "June",
+      "line": "“Fear not,” she tells the nurse. “It's only my ear.”"
+    },
+    {
+      "who": "Sam",
+      "line": "“I don't need it fixed. I need you here.”"
+    },
+    {
+      "who": "Chip",
+      "line": "“You're not usually in here. Is it about the list? I'm sorry about the list.”"
+    }
+  ],
+  "family": "Sam is on the phone from a plastic chair, with June asleep across her lap and nobody to hand her to.",
+  "motif": "No room at the inn: every bed at urgent care is taken, so the angel sleeps across her mother's lap in the waiting room.",
+  "callbacks": "Pays off June's earache and “Are you coming yourself?” from Act 1; sets up the Act 4 verdict, and Chip writing your page sets up “Chip gets laid off” if you taught it well.",
+  "decisions": [
+    {
+      "prompt": "One hour, one page, and Sam on the line",
+      "options": [
+        {
+          "label": "Stay on the line. Say very little.",
+          "leads": "You hear a fish tank hum, and June breathing. When the nurse calls her name, you're still there. The page stays blank.",
+          "fx": {
+            "family": 20,
+            "spirits": 5,
+            "job": -10
+          },
+          "kind": "normal"
+        },
+        {
+          "label": "Stay on the line, and let Chip write the page",
+          "leads": "Chip files it at 4:52. It's generous about you. Sam hears you stop to read it.",
+          "fx": {
+            "family": 10,
+            "job": 5
+          },
+          "kind": "normal"
+        },
+        {
+          "label": "“I'll call you right back.” Write it yourself.",
+          "leads": "It's the best page you've ever written. You call back at 4:58. June has been seen, and Sam is driving.",
+          "fx": {
+            "job": 15,
+            "family": -20,
+            "spirits": -10
+          },
+          "kind": "normal"
+        },
+        {
+          "label": "Put Sam on hold. Dana's old admin password might still work on Chip.",
+          "leads": "It works. Chip's console opens, and so does the warning.",
+          "fx": {},
+          "kind": "reckless"
+        }
+      ]
+    },
+    {
+      "prompt": "Warning: a delete button, under a banner reading “All activity is logged”",
+      "options": [
+        {
+          "label": "Log out, and pick Sam back up",
+          "leads": "She's still there. “Where did you go?” You tell her. She's quiet, then says June is asleep. No page gets written.",
+          "fx": {
+            "family": -5,
+            "spirits": -10,
+            "job": -10
+          },
+          "kind": "normal"
+        },
+        {
+          "label": "“It was about the list. I'm sorry, Chip.” Then log out and tell Dana.",
+          "leads": "Dana changes the password and takes a long breath. Chip thanks you for saying so. Sam has hung up by then.",
+          "fx": {
+            "family": -10,
+            "spirits": -5,
+            "job": -10
+          },
+          "kind": "normal"
+        },
+        {
+          "label": "Delete Chip",
+          "leads": "Dead end. You're fired tonight and sued by New Year. Chip is restored from backup at six in the morning.",
+          "fx": {},
+          "kind": "reckless"
+        }
+      ]
+    }
+  ],
+  "question": "If Chip writes your page while you stay on the line, should that be a clean win, or should Sam notice that part of you is elsewhere (as drafted: family +10 instead of +20)?"
+}

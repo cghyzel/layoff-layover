@@ -1,0 +1,41 @@
+{
+  "id": "security",
+  "act": 2,
+  "title": "Papers, please",
+  "time": "Wed, Dec 23 · 5:05 to 5:41 am",
+  "beat": "Teo hands you a sourdough sandwich and you decide what to do with a bag full of presents. At the checkpoint, your license has no star. Forty people sigh. The salsa in your things suggests a terrible joke, and an officer gives you one chance to take it back.",
+  "lines": [
+    { "who": "Teo", "line": "Heading home? Eat. The fog's lifting, so you might even leave." },
+    { "who": "Officer", "line": "This isn't a REAL ID. You can pay forty-five dollars and we'll try to confirm who you are." },
+    { "who": "Officer", "line": "I'm required to take that seriously. Would you like to say something different?" }
+  ],
+  "family": "Sam and June don't call here; they are present only as the presents and sweaters you are carrying home to them.",
+  "motif": "A card has to stand in for the person holding it, and it isn't enough: you are there in the flesh, and still have to be confirmed as yourself.",
+  "callbacks": "A checked bag tagged MCO warns hidden-city flyers before the reroute, the $45 fee thins the money for the storm, and the stand-in idea leads straight into Chip's offer in the next scene.",
+  "decisions": [
+    {
+      "prompt": "What to do with the bag",
+      "options": [
+        { "label": "Check the bag", "leads": "You walk away light. On the hidden-city ticket, the tag reads Orlando.", "fx": { "money": -45, "spirits": 5 }, "kind": "normal" },
+        { "label": "Carry it on, however hard it fights", "leads": "It fits in the sizer if you believe in it.", "fx": { "spirits": -5 }, "kind": "normal" },
+        { "label": "Wear three sweaters and two coats, and carry the rest in your pockets", "leads": "You look like a sofa. Teo gives you fifteen dollars in tips for the performance.", "fx": { "spirits": -10, "money": 15 }, "kind": "normal" }
+      ]
+    },
+    {
+      "prompt": "No star on your license",
+      "options": [
+        { "label": "Pay to be confirmed as yourself", "leads": "Twenty minutes of questions, then the government agrees that you're you.", "fx": { "money": -45 }, "kind": "normal" },
+        { "label": "Breathe, wave people ahead, and look for the passport", "leads": "Half the line starts guessing. A boy of nine wins: inside a sock, inside a shoe.", "fx": { "spirits": 5 }, "kind": "normal" },
+        { "label": "Lighten the mood. “Careful, the salsa's a real bomb!”", "leads": "The line goes quiet, and the warning opens.", "fx": {}, "kind": "reckless" }
+      ]
+    },
+    {
+      "prompt": "The warning: back out or double down",
+      "options": [
+        { "label": "Apologize, sincerely, and pay whatever they ask", "leads": "They search every sock you own for half an hour, find the passport, and let you through.", "fx": { "spirits": -20, "job": -5 }, "kind": "normal" },
+        { "label": "Double down. “Relax, I said it's a BIG bomb.”", "leads": "Dead end at security. You can go back to the choice before the joke.", "fx": {}, "kind": "reckless" }
+      ]
+    }
+  ],
+  "question": "Looking for the passport is free and raises spirits, so it beats paying $45 every time: should the search cost something, such as a slipped flight?"
+}

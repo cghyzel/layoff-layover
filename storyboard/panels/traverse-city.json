@@ -1,0 +1,107 @@
+{
+  "id": "traverse-city",
+  "act": 5,
+  "title": "Up North",
+  "time": "Thu, Dec 24 · 2:20 pm (11:20 am on the first flight, 5:10 pm on the last)",
+  "beat": "A small jet, or the shared van from Detroit behind the plows, leaves you at an airport built like a lodge. Arlene Novotny, who grows sour cherries, cuts you pie by the fire. Ice is skinning over the bay. The church is thirty snowy miles up it. June calls.",
+  "lines": [
+    {
+      "who": "June",
+      "line": "“Are you in the car?” Not yet, bug. “Then what are you in?”"
+    },
+    {
+      "who": "Sam",
+      "line": "“Don't give me a time. I've had eleven days of times. Tell me what road you're on.”"
+    },
+    {
+      "who": "Arlene",
+      "line": "“Pie I've got. Sourdough I haven't.” She trades your loaf for a gray Petoskey stone. “Looks like nothing till it's wet. Give it to your angel.”"
+    }
+  ],
+  "family": "June calls from the church hall in her wings, ear better, and Sam takes the phone after her, sitting down for the first time today and too tired for one more estimate.",
+  "motif": "June has the manger's baby in her pocket and is saving Him until you're in the room, while at the airport nobody gives you directions without offering to come along.",
+  "callbacks": "Answers June's “Are you coming yourself?” from Act 1, spends the sourdough Teo gave you in Act 2, and puts a stone in your pocket for June to wet and hold up after the pageant.",
+  "decisions": [
+    {
+      "prompt": "June asks if you're in the car",
+      "options": [
+        {
+          "label": "“Not yet, bug. I'm at the airport, thirty miles away, finding a ride.”",
+          "leads": "“How many sleeps is thirty miles?” None, you tell her. She reports it to Sam, who breathes out.",
+          "fx": {
+            "family": 10
+          },
+          "kind": "normal"
+        },
+        {
+          "label": "“Practically! I'll be there, I promise.”",
+          "leads": "June cheers. Sam goes quiet. If you're late, Sam remembers this promise as well as the first.",
+          "fx": {
+            "family": 5,
+            "spirits": 5
+          },
+          "kind": "normal"
+        },
+        {
+          "label": "Tell her the truth, then practice “Fear not!” together, out loud, by the fire",
+          "leads": "The card table jumps. “Again,” says Arlene, “we weren't ready.” June obliges. Sam laughs until she has to sit down.",
+          "fx": {
+            "family": 15,
+            "spirits": 10
+          },
+          "kind": "earned"
+        },
+        {
+          "label": "Let it ring. You'll be quicker without stopping.",
+          "leads": "You save fifteen minutes. In the voicemail, June patiently explains that you have to press the green one.",
+          "fx": {
+            "family": -15,
+            "spirits": -5
+          },
+          "kind": "normal"
+        }
+      ]
+    },
+    {
+      "prompt": "Thirty miles to the church",
+      "options": [
+        {
+          "label": "Take the only rideshare in the county, at a Christmas Eve price",
+          "leads": "The fastest way, no time lost. The driver has snow tires, a thermos and no small talk.",
+          "fx": {
+            "money": -140
+          },
+          "kind": "normal"
+        },
+        {
+          "label": "Wait for Sam's cousin Dale and his truck",
+          "leads": "Free, and an hour lost. Dale stops for every car in a ditch, and you get out and push.",
+          "fx": {
+            "family": 5,
+            "spirits": 5
+          },
+          "kind": "normal"
+        },
+        {
+          "label": "Sit in as fourth at the euchre table, then ride in their carpool",
+          "leads": "Half an hour lost, because nobody leaves mid-hand. Then all of them come, pie included, and fill a pew.",
+          "fx": {
+            "spirits": 10
+          },
+          "kind": "normal"
+        },
+        {
+          "label": "Two hot toddies for your nerves, then rent the last car",
+          "leads": "A warning at the counter. Hand back the keys and wait for Dale, or drive, and be arrested before the bay.",
+          "fx": {
+            "money": -24,
+            "spirits": -10
+          },
+          "kind": "reckless"
+        }
+      ]
+    }
+  ],
+  "question": "If you land on the last flight, only the $140 rideshare reaches the pew by six: should the euchre carpool also make it when spirits are 65 or more, so kindness can win the hardest route?",
+  "changed": "Arlene now trades her Petoskey stone for Teo's sourdough, because the salsa went with the security scene."
+}

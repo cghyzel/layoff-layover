@@ -1,0 +1,65 @@
+{
+  "id": "missed",
+  "act": 5,
+  "title": "After the pageant",
+  "time": "Thu, Dec 24 · after six",
+  "beat": "Six o'clock passes without you. Three of these endings bring you up a snowy walk hours late, past Sam's footprints and June's, toward the one lamp left on. In the fourth, you watch a phone propped on your suitcase, and strangers close in quietly around it.",
+  "lines": [
+    {
+      "who": "June, folded wings",
+      "line": "Stand by the piano. That's the church. Okay. Fear not!"
+    },
+    {
+      "who": "June, on the manger",
+      "line": "He's in my slipper. I said we have to wait till everybody's home."
+    },
+    {
+      "who": "Sam, on the porch, if you promised",
+      "line": "She's forgotten you promised. She had a wonderful night. I haven't forgotten."
+    },
+    {
+      "who": "Chip, 8:52 pm",
+      "line": "You got the promotion! I would have waited until you were inside, but I can't tell where you are."
+    },
+    {
+      "who": "Stranger at the gate",
+      "line": "Shh, everybody. Which one's yours?"
+    }
+  ],
+  "family": "Sam saved you a seat and left a lamp on; June performs, sleeps or waves according to the ending, and the closing lines change with close, strained or distant.",
+  "motif": "The manger stays empty, with the baby waiting in June's slipper until you are home; if things are distant, she has already laid Him in it without you.",
+  "callbacks": "Answers June's Act 1 question, “Are you coming yourself?” Sam remembers the promise; June has already let it go, and has taped the torn-off paper links back together and hung them in the window.",
+  "decisions": [
+    {
+      "prompt": "Which ending you get",
+      "options": [
+        {
+          "label": "Folded wings",
+          "leads": "Late, still employed. June, in pajamas, says her line just for you, then fetches the baby from her slipper.",
+          "fx": {},
+          "kind": "normal"
+        },
+        {
+          "label": "Head of Human Things",
+          "leads": "Late, job security 85 or more. Your phone buzzes with congratulations downstairs; you carry June to bed, one wing still on.",
+          "fx": {},
+          "kind": "normal"
+        },
+        {
+          "label": "Out of office, permanently",
+          "leads": "Late and laid off. Sam is sitting on the porch step. She lifts the edge of her blanket.",
+          "fx": {},
+          "kind": "normal"
+        },
+        {
+          "label": "Christmas at the gate",
+          "leads": "No seat until Dec 25. June searches the pews, remembers, and waves at the phone. The strangers wave back.",
+          "fx": {},
+          "kind": "normal"
+        }
+      ]
+    }
+  ],
+  "question": "In Head of Human Things, should you be able to turn the promotion down on the porch, too late for the pageant, or should the ending leave you holding it?",
+  "changed": "June forgives and forgets the promise. Sam is the one who remembers it."
+}

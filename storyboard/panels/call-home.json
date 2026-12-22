@@ -1,0 +1,99 @@
+{
+  "id": "call-home",
+  "act": 1,
+  "title": "The new hire, and the call home",
+  "time": "Tue, Dec 22 · 6:10 pm to 9:15 pm",
+  "beat": "Day eleven in a San Francisco work apartment. Chip, a new AI teammate, has already answered your email. Under its message is a layoff memo. You book a flight. Then Sam calls: June can't sleep, her ear hurts, and she wants to know how many paper links are left.",
+  "lines": [
+    {
+      "who": "Chip",
+      "line": "Dana said you could use a hand while you're away, so I answered eleven of your emails."
+    },
+    {
+      "who": "Narration",
+      "line": "You check. They're good. One of them has a joke in it."
+    },
+    {
+      "who": "Sam",
+      "line": "She won't sleep. Her ear hurts, and the furnace is making that noise."
+    },
+    {
+      "who": "June",
+      "line": "He came Himself. He didn't just call. Are you coming yourself?"
+    }
+  ],
+  "family": "Sam calls past midnight her time, worn out, and hands the phone to June, who is awake with a sore ear.",
+  "motif": "June's stable has its ox and its donkey, but the manger stays empty until Christmas, because He came Himself.",
+  "callbacks": "Sets up the list and Chip's hug question. If you miss the pageant, Sam remembers a promise made here; June forgives it and forgets.",
+  "decisions": [
+    {
+      "prompt": "Chip offers to help with your work",
+      "options": [
+        {
+          "label": "Walk Chip through your customers. If it's helping, it should help properly.",
+          "leads": "An hour on who hates email and whose dog just died. You miss bath time. Chip: “None of this is in the database.”",
+          "fx": {
+            "job": 10,
+            "spirits": -10,
+            "family": -5
+          },
+          "kind": "normal"
+        },
+        {
+          "label": "Say thanks, and let it keep the email for tonight",
+          "leads": "Nobody has thanked Chip before. You eat your burrito while it's hot.",
+          "fx": {
+            "spirits": 10
+          },
+          "kind": "normal"
+        },
+        {
+          "label": "Close the laptop and pack",
+          "leads": "Three sweaters, no socks, and a photo of the mess for June. Chip marks you as idle.",
+          "fx": {
+            "spirits": 5,
+            "family": 5,
+            "job": -5
+          },
+          "kind": "normal"
+        }
+      ]
+    },
+    {
+      "prompt": "June can't sleep, and a cheaper seat just appeared",
+      "options": [
+        {
+          "label": "Forget the fare. Count the links with June until she falls asleep.",
+          "leads": "You promise to come yourself. She's asleep by “one”, and Sam stays on the line.",
+          "fx": {
+            "family": 20,
+            "spirits": 5
+          },
+          "kind": "normal"
+        },
+        {
+          "label": "“One sec, honey,” and cancel to grab the cheaper seat",
+          "leads": "The free-cancel rule doesn't cover you. A $60 fee, the same flight, and June falls asleep waiting.",
+          "fx": {
+            "money": -60,
+            "spirits": -10,
+            "family": -10
+          },
+          "kind": "normal"
+        },
+        {
+          "label": "Put Sam on speaker while you work the airline's chat",
+          "leads": "You win a $40 credit and miss what Sam said. She notices.",
+          "fx": {
+            "family": -5,
+            "spirits": -5,
+            "money": 40
+          },
+          "kind": "normal"
+        }
+      ]
+    }
+  ],
+  "question": "Does Chip's arrival feel natural now, or should the layoff memo turn up later in the story?",
+  "changed": "Chip now arrives as help you didn't ask for, on the same evening as a layoff memo, and nobody connects the two aloud. Your job is real: you look after customers. An ox and a donkey are in June's stable, and the dinosaur is gone."
+}

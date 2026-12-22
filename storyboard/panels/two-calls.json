@@ -1,0 +1,160 @@
+{
+  "id": "two-calls",
+  "act": 2,
+  "title": "Two calls at once",
+  "time": "Wed, Dec 23 · 6:30 to 6:55 am",
+  "beat": "Teo at the coffee cart gives you a sourdough loaf for the road. Dana wants a quick sync just as June calls in her wings, with Sam behind her holding a thermometer. Chip offers to be you at work. Then the gate turns on you: oversold, or rerouted through Detroit.",
+  "lines": [
+    {
+      "who": "Chip",
+      "line": "I can be in the sync as you! I can be in every room at once. I have never been in a room."
+    },
+    {
+      "who": "June",
+      "line": "Then how does it hug people?"
+    },
+    {
+      "who": "Marguerite",
+      "line": "I can leave it, or I can try something, hon."
+    }
+  ],
+  "family": "June fills the phone in wings and a tinsel halo, while Sam stands behind her with a thermometer, asking for a minute without making a sound.",
+  "motif": "Body and stand-in: Chip can attend anything and hug no one, and June is the one who notices.",
+  "callbacks": "Pays off June's “Are you coming yourself?” from Act 1, and sets up Sam's “I need you here” in Act 3, Chip's “I have been thinking about the hug,” and the loaf you give away later.",
+  "decisions": [
+    {
+      "prompt": "Dana's sync or June's call",
+      "options": [
+        {
+          "label": "“I have to work, bug.” Take Dana's call.",
+          "leads": "You solve a real crisis. Your screen keeps a missed call and one blurry photo of a wing.",
+          "fx": {
+            "job": 10,
+            "spirits": -10,
+            "family": -15
+          },
+          "kind": "normal"
+        },
+        {
+          "label": "Decline the sync and watch the angel rehearse",
+          "leads": "“FEAR NOT!” A man drops his bagel, and Sam laughs for the first time in days. Dana sends an unreadable thumbs-up.",
+          "fx": {
+            "job": -10,
+            "spirits": 5,
+            "family": 15
+          },
+          "kind": "normal"
+        },
+        {
+          "label": "Send Chip to the sync, and stay with June",
+          "leads": "June does her line four times. Chip says “great question” nine times, and nobody notices it isn't you.",
+          "fx": {
+            "job": 5,
+            "family": 10
+          },
+          "kind": "normal"
+        }
+      ]
+    },
+    {
+      "prompt": "The gate: oversold by six seats",
+      "options": [
+        {
+          "label": "Take the $300 voucher",
+          "leads": "Good for a year, on dates nobody wants. You take the next flight, and everything after it slides.",
+          "fx": {
+            "spirits": 5,
+            "time": 1
+          },
+          "kind": "normal"
+        },
+        {
+          "label": "Hold out, and ask for a cash card",
+          "leads": "You get $600 on a real card, and a later flight.",
+          "fx": {
+            "money": 600,
+            "spirits": -5,
+            "time": 1
+          },
+          "kind": "normal"
+        },
+        {
+          "label": "Help the agent find volunteers. You've got a good story and a loud voice.",
+          "leads": "You tell the gate about June's wings. Six hands go up, and you keep your seat.",
+          "fx": {
+            "spirits": 5,
+            "money": 100
+          },
+          "kind": "earned"
+        },
+        {
+          "label": "Keep your seat. There's an angel to see tomorrow at six.",
+          "leads": "You sit down in 31E and hold both armrests with quiet authority.",
+          "fx": {},
+          "kind": "normal"
+        }
+      ]
+    },
+    {
+      "prompt": "The gate: nonstop cancelled, rerouted via Detroit",
+      "options": [
+        {
+          "label": "Take Detroit. Moving beats waiting.",
+          "leads": "You're on the plane before the line at the desk has moved.",
+          "fx": {},
+          "kind": "normal"
+        },
+        {
+          "label": "Smile. “Detroit sounds great. How's your morning going?”",
+          "leads": "Marguerite, asked for the first time today, finds you a window seat and a $100 card.",
+          "fx": {
+            "spirits": 5,
+            "money": 100
+          },
+          "kind": "earned"
+        },
+        {
+          "label": "Stand by for the nonstop anyway",
+          "leads": "You're number 41. At noon you give up and take Detroit, one flight behind yourself.",
+          "fx": {
+            "spirits": -10,
+            "time": 1
+          },
+          "kind": "normal"
+        }
+      ]
+    },
+    {
+      "prompt": "The gate via Detroit, if you bought the hidden-city ticket",
+      "options": [
+        {
+          "label": "Confess, and pay the difference for Atlanta",
+          "leads": "“Thank you for not telling me about a sick aunt.” Marguerite rebooks you to Atlanta through Detroit.",
+          "fx": {
+            "money": -150
+          },
+          "kind": "normal"
+        },
+        {
+          "label": "Laugh. “You got me. How's your morning going?”",
+          "leads": "Marguerite uses the storm waiver: Atlanta through Detroit, no charge. “Don't do it again.”",
+          "fx": {
+            "spirits": 5
+          },
+          "kind": "earned"
+        },
+        {
+          "label": "Say nothing. Fly to Detroit and improvise.",
+          "leads": "The airline switches you to Atlanta by message, on a later flight. Luck, not genius.",
+          "fx": {
+            "spirits": -10,
+            "time": 1
+          },
+          "kind": "normal"
+        }
+      ]
+    }
+  ],
+  "question": "Sam holds up a thermometer and asks for a minute, but no choice answers her: should one, or is your not noticing the point?",
+  "changed": "Teo and the sourdough moved here from the cut security scene, so San Francisco keeps a local."
+}

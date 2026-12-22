@@ -1,0 +1,47 @@
+{
+  "id": "denver",
+  "act": 3,
+  "title": "What's under Denver",
+  "time": "Wed, Dec 23 · 11:20 am",
+  "beat": "Every table under the white tents is taken. Marisol, who plows the runways, pushes out a chair with her boot. You share green chile, lizard people and her photo of the blue horse. Behind her, the mountains go out one at a time.",
+  "lines": [
+    { "who": "Marisol", "line": "“Lizard people? I've been under it. It's bags.”" },
+    { "who": "June", "line": "“Why are his eyes red? Did somebody tell him ‘Fear not’?”" },
+    { "who": "Marisol", "line": "“At ten I could see the mountains. Eat fast.”" }
+  ],
+  "family": "Sam texts that June's fever is up and she's asking what Denver has, so June is one call away, hot-cheeked on the couch, with Sam holding the phone.",
+  "motif": "There's no free seat in the terminal, and a stranger makes room at her table: the last easy yes before a night of no room anywhere.",
+  "callbacks": "Pays off June's “Fear not!”, and sets up the storm, the full hotels and Sam at urgent care with June's ear.",
+  "decisions": [
+    {
+      "prompt": "Forty minutes and one warm chair",
+      "options": [
+        {
+          "label": "Eat the smothered burrito while it's hot",
+          "leads": "Your nose runs, your shoulders drop. Marisol approves. You text Sam a proper answer with green chile on your thumb.",
+          "fx": { "spirits": 10, "money": -16 },
+          "kind": "normal"
+        },
+        {
+          "label": "Call June and show her Marisol's photo of the giant blue horse",
+          "leads": "June tells the horse “Fear not” until she's hoarse. Sam gets to sit down. Your lunch goes to Marisol.",
+          "fx": { "family": 10, "money": -16 },
+          "kind": "normal"
+        },
+        {
+          "label": "Open the laptop and get ahead before the list locks",
+          "leads": "Dana writes “lifesaver.” Sam's text about the fever sits unread for thirty-five minutes. The burrito grows a skin.",
+          "fx": { "job": 10, "family": -10, "spirits": -5, "money": -16 },
+          "kind": "normal"
+        },
+        {
+          "label": "Buy Marisol's coffee, and ask who's home while she plows",
+          "leads": "Her son, nine, waits up for her headlights. She tells you to grab tomorrow's first seat now, before the board turns red.",
+          "fx": { "spirits": 5, "money": -4, "time": -1 },
+          "kind": "earned"
+        }
+      ]
+    }
+  ],
+  "question": "Should Marisol come back on Christmas Eve, as the plow clearing the runway for your flight out, or is one lunch enough?"
+}

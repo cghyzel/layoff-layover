@@ -1,0 +1,71 @@
+{
+  "id": "chicago",
+  "act": 3,
+  "title": "The tunnel at Terminal One",
+  "time": "Wed, Dec 23 · 1:05 pm",
+  "beat": "Snow comes off the lake sideways. You glide through the neon tunnel beside Walt, who drove Blue Line trains to O'Hare for thirty-one years and has never flown. He insists on an Italian beef, dipped. June calls. The board still says ON TIME.",
+  "lines": [
+    {
+      "who": "June",
+      "line": "“Is that heaven?” “It's Terminal One.” She thinks about it. “It has a lot of colors for a terminal.”"
+    },
+    {
+      "who": "Walt",
+      "line": "“Beef, dipped, hot peppers. Ketchup is for fries, and for anybody under seven. How old is she? Four? Then she's fine.”"
+    },
+    {
+      "who": "Walt",
+      "line": "“Cold nights, folks with no place to go rode my train end to end. I wasn't supposed to notice. I turned the heat up.”"
+    }
+  ],
+  "family": "June, flushed with fever and wearing the halo, video-calls from the couch; Sam is only a hand with a thermometer at the edge of the picture.",
+  "motif": "No room at the inn, first hint: people with nowhere to sleep rode Walt's warm train all night, hours before you have nowhere to sleep either.",
+  "callbacks": "June's fever sets up the urgent care call, and Walt's warm train sets up the baby in the coats and the Act 4 chapel, where Walt is stranded too.",
+  "decisions": [
+    {
+      "prompt": "Fifty minutes until your connection",
+      "options": [
+        {
+          "label": "Eat with Walt. Beef, dipped, elbows on the counter.",
+          "leads": "Juice to the elbows, the first hot food since San Francisco. June's call goes to voicemail: eleven seconds of breathing, then “Bye.”",
+          "fx": {
+            "spirits": 15,
+            "family": -5,
+            "money": -14
+          },
+          "kind": "normal"
+        },
+        {
+          "label": "Turn the phone around and ride the tunnel again for June",
+          "leads": "She names every color. Sam laughs, then says the fever is up. You eat a granola bar for lunch.",
+          "fx": {
+            "family": 10,
+            "spirits": 5
+          },
+          "kind": "normal"
+        },
+        {
+          "label": "Get ahead on work before the list locks",
+          "leads": "Dana gets her numbers early. The walkway ends and you trip off it. You missed the lights, and June.",
+          "fx": {
+            "job": 10,
+            "family": -10,
+            "spirits": -5
+          },
+          "kind": "normal"
+        },
+        {
+          "label": "“First flight? Come on, Walt. June and I will walk you to your gate.”",
+          "leads": "June tells him, “Fear not!” Walt's gate agent, grinning, warns you about the storm and holds you an early seat tomorrow.",
+          "fx": {
+            "family": 5,
+            "spirits": 5,
+            "time": -1
+          },
+          "kind": "earned"
+        }
+      ]
+    }
+  ],
+  "question": "Should Walt be a nervous first-time flyer, so June's “Fear not!” gets a small trial run here, or should that line be saved for the pageant?"
+}

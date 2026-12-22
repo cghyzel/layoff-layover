@@ -1,0 +1,139 @@
+{
+  "id": "booking",
+  "act": 1,
+  "title": "Procrastinator's pricing",
+  "time": "Tue, Dec 22 · 7:40 pm",
+  "beat": "Phantom Air folded in May, and fares are up by almost a third. On a laptop in a dark San Francisco rental, you trace the ways home through other people's snowy hubs, and pay for one with money you may not be earning tomorrow.",
+  "lines": [
+    {
+      "who": "Narration",
+      "line": "You always flew Phantom Air: no legroom, no snacks, forty dollars."
+    },
+    {
+      "who": "Narration (Buffalo)",
+      "line": "Nobody hubs in Buffalo, so you'll change planes somewhere, in December, on purpose."
+    },
+    {
+      "who": "Narration (Atlanta, hidden city)",
+      "line": "Legal, against the airline's rules, and entirely dependent on nothing changing."
+    }
+  ],
+  "family": "They aren't on the line yet: June, in her wings, is a photo taped to the laptop, home is a lit house on the map, and Sam calls the moment you book.",
+  "motif": "Faint here: every route is a way of coming in person, and June names the empty manger in the next scene.",
+  "callbacks": "Sets your airline and connection city, Marguerite's knowing look if you hid Orlando, and how much money is left for the storm, the hotel and the last stretch.",
+  "decisions": [
+    {
+      "prompt": "Home is Atlanta: which way?",
+      "options": [
+        {
+          "label": "Peachline nonstop to Atlanta",
+          "leads": "The simple plan. It's cancelled at the gate on Dec 23, and Peachline moves you through Detroit.",
+          "fx": {
+            "money": -590
+          },
+          "kind": "normal"
+        },
+        {
+          "label": "Peachline to Orlando via Atlanta, and just… get off in Atlanta",
+          "leads": "The hidden-city trick. It's rerouted through Detroit, away from Atlanta, and Marguerite knows exactly what you did.",
+          "fx": {
+            "money": -340
+          },
+          "kind": "normal"
+        },
+        {
+          "label": "Unison Air via its Chicago hub",
+          "leads": "Act 3 at O'Hare, two days before Christmas. You add a book to the bag.",
+          "fx": {
+            "money": -470
+          },
+          "kind": "normal"
+        },
+        {
+          "label": "Amerigo via its Chicago hub",
+          "leads": "The same O'Hare, for $20 less. You add snacks to the bag.",
+          "fx": {
+            "money": -450
+          },
+          "kind": "normal"
+        }
+      ]
+    },
+    {
+      "prompt": "Home is Buffalo: whose snow do you trust?",
+      "options": [
+        {
+          "label": "Peachline via its Detroit hub",
+          "leads": "Act 3 in Detroit. You add a hat to the bag.",
+          "fx": {
+            "money": -520
+          },
+          "kind": "normal"
+        },
+        {
+          "label": "Unison Air via its Chicago hub",
+          "leads": "Act 3 at O'Hare, two days before Christmas. You add a book to the bag.",
+          "fx": {
+            "money": -460
+          },
+          "kind": "normal"
+        },
+        {
+          "label": "Amerigo via its Chicago hub",
+          "leads": "Act 3 at O'Hare, two days before Christmas. You add snacks to the bag.",
+          "fx": {
+            "money": -430
+          },
+          "kind": "normal"
+        },
+        {
+          "label": "Burn all your Peachline miles, plus $5.60 in tax",
+          "leads": "Act 3 in Detroit. Eight years of loyalty buys one middle seat, and your cash is untouched.",
+          "fx": {
+            "money": -6
+          },
+          "kind": "normal"
+        }
+      ]
+    },
+    {
+      "prompt": "Home is Traverse City: which small jet?",
+      "options": [
+        {
+          "label": "Peachline via its Detroit hub",
+          "leads": "Act 3 in Detroit, on the dearest ticket. You add a hat to the bag.",
+          "fx": {
+            "money": -610
+          },
+          "kind": "normal"
+        },
+        {
+          "label": "Unison Air via its Chicago hub",
+          "leads": "Act 3 at O'Hare, two days before Christmas. You add snacks to the bag.",
+          "fx": {
+            "money": -570
+          },
+          "kind": "normal"
+        },
+        {
+          "label": "Amerigo via its Chicago hub",
+          "leads": "The same O'Hare and the same snacks, for $30 less.",
+          "fx": {
+            "money": -540
+          },
+          "kind": "normal"
+        },
+        {
+          "label": "Burn all your Peachline miles, plus $5.60 in tax",
+          "leads": "Act 3 in Detroit. Eight years of loyalty buys one middle seat, and your cash is untouched.",
+          "fx": {
+            "money": -6
+          },
+          "kind": "normal"
+        }
+      ]
+    }
+  ],
+  "question": "Buffalo and Traverse City players can fly on miles for $5.60 with no downside: should that cost something later, such as being last in line when Detroit cancels?",
+  "changed": "With Denver cut, every route now goes through Chicago or Detroit. The two airlines that only flew through Denver are gone from this scene."
+}
