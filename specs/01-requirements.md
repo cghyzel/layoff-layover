@@ -20,7 +20,7 @@ EARS form. Each requirement has a stable ID; tests are named `R-xx: …`, and an
   remember it and June SHALL have forgiven and forgotten it.
 - **R-15** Sam or June SHALL call in every act, and at least three calls SHALL compete directly with work, money or rest.
 - **R-16** Sam SHALL be a person with her own bad week, never a nag or a prize; June SHALL never be in real danger.
-- **R-17** THE GAME SHALL say at the end whether the player made the pageant, before anything about work or money. No
+- **R-17** Every ending SHALL open on a scene that shows whether the player made the pageant, before anything about work or money. No
   ending that misses it SHALL be presented as a win, including a promotion.
 - **R-18** WHILE spirits are 65 or more, THE GAME SHALL offer extra choices where a calm and kind
   answer brings better luck. They SHALL appear in every act from the airport on.
@@ -55,6 +55,8 @@ EARS form. Each requirement has a stable ID; tests are named `R-xx: …`, and an
 - **R-30** Every airport on a route SHALL have its own backdrop, based on real photos listed in `art-references.md`.
 - **R-32** Story text SHALL be plain: Chip never talks about its own feelings, June sounds like a four-year-old, locals
   are busy with their own lives, and no line explains what the scene means.
+- **R-33** THE GAME SHALL trust an adult player: no difficulty hints, no common knowledge explained, no choice label that
+  judges the choice, and no note that gives advice. Prices, deadlines and unusual rules are given once.
 - **R-31** Every city SHALL have a scene with a local character and at least two cultural details.
 
 ## Tone

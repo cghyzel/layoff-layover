@@ -37,4 +37,5 @@
 | Facts | Each of the 13 endings has its own true story; the rest of the trip's are folded away | Owner wants “What really happened” to be specific to the ending. |
 | Facts | On-time figures not used for “Folded wings” | The government's data site was down on the day, so the note uses the rule on delays instead. |
 | Voice | Rewritten after six playtests to be plainer (R-32): Chip has no inner life, June wants ordinary things, locals have their own problems, and most closing one-liners are cut. June now says “You came” | Owner wants it less cringe. |
+| Voice | Hand-holding cut after four more playtests (R-33): no blurbs under the three homes, endings don't announce themselves, labels don't signal the right answer, notes give facts but no advice | Owner: the game shouldn't baby the player. |
 | Scope | No sound, offline install or animated card clip in v1 | Live by Christmas Eve. |

@@ -33,7 +33,7 @@ export const act4: Scene[] = [
       {
         id: "cover", label: "Tell Dana you'll cover for the people who left",
         fx: { job: 20, family: -15, spirits: -10 },
-        out: "Dana sends a heart. By nine you have three other people's inboxes. By eleven June's message is still unplayed.",
+        out: "“You don't have to do that,” writes Dana. A minute later she sends the logins. By nine you have three other people's inboxes. By eleven June's message is still unplayed.",
         to: "overnight",
       },
       {
@@ -55,13 +55,13 @@ export const act4: Scene[] = [
       {
         id: "tell", label: "Call Sam and tell her straight",
         fx: { family: 15, spirits: -5, flags: ["laidoff"] },
-        out: "“Okay.” A long breath. “Okay. Did you eat anything?” She stays on while you play June's message. “Fear NOT! … FEAR not! … Mama, is it still on?”",
+        out: "“Okay.” A long breath. “When did you know it might be you?” Tuesday, you tell her. “Okay. Did you eat anything?” She stays on while you play June's message. “Fear NOT! … FEAR not! … Mama, is it still on?”",
         to: "overnight",
       },
       {
         id: "hide", label: "“All quiet here.” Let her sleep, and tell her later.",
         fx: { family: -5, spirits: -5, flags: ["laidoff", "lied"] },
-        out: "“Good,” says Sam. “Okay. Good.” She sounds so relieved that you nearly tell her then. You listen to June's message by yourself.",
+        out: "“Good,” says Sam. “Okay. Good.” You nearly tell her then. You listen to June's message by yourself.",
         to: "overnight",
       },
       {
@@ -122,14 +122,14 @@ export const act4: Scene[] = [
     title: "Still up",
     text: (s) =>
       (inHotel(s) && employed(s)
-        ? "You can't sleep, so you go down to the bar for a glass of water. Jordan from your team is there, stranded too. You run Jordan's reviews. It's late, Jordan is being polite, and you've had a drink you didn't need.\n\n"
+        ? "You can't sleep, so you go down to the bar for a glass of water. Jordan from your team is there, stranded too. It's late, Jordan is being polite, and the water has turned into two drinks.\n\n"
         : inHotel(s) ? "You lie there in the quiet you paid for, wide awake.\n\n" : "Everyone near you is asleep, or pretending to be.\n\n") +
       "“Following up on June's question about hugs,” writes Chip. “I can send an e-card!”\n\nThen the phone rings. It's Sam, on the edge of June's bed. The fever's coming down. “Are you up?” she says. “I can't sleep.”",
     choices: [
       {
         id: "listen", label: "Just listen",
         fx: { family: 15, spirits: 5 }, apply: morning,
-        out: withNews("The furnace. The fever. The car seat, which she's washed twice. After a while the words get further apart, and then she's asleep, with the line open."),
+        out: withNews("The furnace. The fever. The car seat, which she's washed twice. Sunday was easier, she says, when you didn't call to ask how it was going. After a while the words get further apart, and then she's asleep, with the line open."),
         to: toMorning,
       },
       {
@@ -146,8 +146,8 @@ export const act4: Scene[] = [
       },
       {
         id: "jordan", warn: true, when: (s) => inHotel(s) && employed(s),
-        label: "Tell Sam you're about to turn in, and move your stool closer to Jordan's",
-        out: "Jordan stops smiling, and looks at the door.", to: "warn_bar",
+        label: "Tell Sam you're turning in, and stay at the bar with Jordan",
+        out: "You move your stool closer. Jordan looks at the door.", to: "warn_bar",
       },
     ],
   },
@@ -156,7 +156,7 @@ export const act4: Scene[] = [
     art: "bar", night: true,
     time: "Thu, Dec 24 · 1:15 am",
     title: "You do my review",
-    text: "Jordan has gone very still. “You do my review,” Jordan says.\n\nOn the bar, your phone lights up. It's the picture you have for Sam, the one from the lake.",
+    text: "“You do my review,” says Jordan.\n\nOn the bar, your phone lights up. It's the picture you have for Sam, the one from the lake.",
     choices: [
       {
         id: "leave", label: "Apologize, leave, and call Sam back from the hallway",

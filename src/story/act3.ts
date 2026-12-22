@@ -16,22 +16,22 @@ export const act3: Scene[] = [
     time: "Wed, Dec 23 · 1:05 pm",
     title: "Chicago",
     text: (s) =>
-      `Snow is coming off the lake sideways. ${s.airline === "amerigo" ? "You've walked over from Terminal Three to see the neon tunnel. The" : "The"} moving walkway carries you under the lights, beside a man in a transit cap.\n\nWalt drove Blue Line trains to this airport for thirty-one years, and has never been on a plane. He has printed his boarding pass twice. “Is there anywhere in here to get a beef?” he says.\n\nYour phone rings. It's June, on the couch, pink with fever, in her halo. “Is that heaven?”\n\n“It's Terminal One.”\n\n“I want to go on it.”`,
+      `Snow is coming off the lake sideways. ${s.airline === "amerigo" ? "You've walked over from Terminal Three to see the neon tunnel. The" : "The"} moving walkway carries you under the lights, beside a man in a transit cap.\n\n“Thirty-one years I drove the Blue Line out here,” he says. “Never flown.” His name is Walt, and he has printed his boarding pass twice. “Is there anywhere in here to get a beef?” he says.\n\nYour phone rings. It's June, on the couch, pink with fever, in her halo. “Is that heaven?”\n\n“It's Terminal One.”\n\n“I want to go on it.”`,
     choices: [
       {
-        id: "eat", label: "“Call you back, bug.” Go and find a beef with Walt.", cost: 14,
+        id: "eat", label: "Take Walt to find his beef", cost: 14,
         fx: { spirits: 15, family: -5 },
         out: "Dipped, hot peppers, juice to the elbows. “Cold nights, folks with no place to go rode my train end to end,” says Walt. “I wasn't supposed to notice. I turned the heat up.” When you call June back, she's asleep.",
         to: "noroom",
       },
       {
-        id: "show", label: "Turn the phone around, and ride the tunnel again for June",
+        id: "show", label: "Turn the phone around, and ride the tunnel again",
         fx: { family: 10, spirits: 5 },
         out: "She names every color, and two that aren't there. Sam laughs somewhere behind her, then stops. “She's a hundred and two,” she says.",
         to: "noroom",
       },
       {
-        id: "work", label: "Hang up, and get ahead on work before the list locks",
+        id: "work", label: "Get ahead on work before the list locks",
         fx: { job: 10, family: -10, spirits: -5 },
         out: "Dana gets her numbers early. The walkway ends and you trip off it.",
         to: "noroom",
@@ -66,7 +66,7 @@ export const act3: Scene[] = [
         to: "noroom",
       },
       {
-        id: "work", label: "“Later, bug.” Open the laptop and get ahead on work.",
+        id: "work", label: "Get ahead on work before the list locks",
         fx: { job: 10, family: -10, spirits: -5 },
         out: "You clear nineteen tickets before the list locks. As the call closes, you hear June telling Sam, “It hung up. Can I have a popsicle?”",
         to: "noroom",
@@ -89,13 +89,13 @@ export const act3: Scene[] = [
       `Snow closes the runways, and the whole board turns red. ${CITY[s.home]}: CANCELLED. The hotels are full already.\n\nAt your gate a young couple has made a bed on the floor out of coats, some of them other people's. In it is a baby, nine days old, asleep in a striped hospital hat. “We were only supposed to be here forty minutes,” says the father. He's holding a cold bottle, and looking around for anything warm.\n\nSam texts. You tell her about the baby. A minute goes by. “June wants to know if he has a blanket.”`,
     choices: [
       {
-        id: "water", earned: true, when: upbeat, label: "Forget the board. Go and find some hot water for that bottle.",
+        id: "water", earned: true, when: upbeat, label: "Find hot water for the bottle",
         fx: { spirits: 10, slot: -1, flags: ["bottle"] },
         out: "A woman mopping a closed café fills a cup and won't take money. The baby eats like it's his job. “I schedule crews for a living,” says the mother, when she can. She looks up which plane will have pilots tomorrow, and puts you on it.",
         to: "door",
       },
       {
-        id: "app", label: "Rebook in the app. The storm waiver makes it free.",
+        id: "app", label: "Rebook in the app",
         fx: { slot: 1 },
         out: "Four taps, no charge. You're on a later flight tomorrow.",
         to: "door",
@@ -107,29 +107,29 @@ export const act3: Scene[] = [
         to: "door",
       },
       {
-        id: "standby", label: "Do nothing. Sit down, and go on standby.",
+        id: "standby", label: "Go on standby",
         fx: { spirits: 5, slot: 2 },
-        out: "Your feet stop hurting. When you next look up, you're number 63 on the list.",
+        out: "When you next look up, you're number 63 on the list.",
         to: "door",
       },
       {
         id: "switch", when: (s) => rival(s) !== null, cost: 220,
-        label: (s) => `Turn the rebooking down for a refund, and buy a seat on ${rivalName(s)}`,
+        label: (s) => `Take the refund, and buy a seat on ${rivalName(s)}`,
         apply: (s) => {
           const r = rival(s)!;
           s.refund = s.fare;
           s.airline = r;
           s.legs = [s.legs[0], { airline: r, from: s.hub, to: s.home }];
         },
-        out: "They cancelled, so the money is yours by right, though not by tonight. The new seat is paid for with what's left. It leaves in the morning.",
+        out: "The refund won't come tonight. The new seat leaves in the morning.",
         to: "door", facts: ["refund"],
       },
       {
         id: "drive", when: (s) => rival(s) === null, cost: 220,
-        label: "Turn the rebooking down for a refund, and take the last rental car in Detroit",
+        label: "Take the refund, and the last rental car in Detroit",
         fx: { spirits: -5, flags: ["drive"] },
         apply: (s) => { s.refund = s.fare; s.legs = [s.legs[0]]; },
-        out: "The roads are shut until morning, so for now you just have the keys. They cancelled, so the fare comes back to you by right, though not by tonight.",
+        out: "The roads are shut until morning, so for now you just have the keys. The refund won't come tonight.",
         to: "door", facts: ["refund"],
       },
     ],
@@ -202,7 +202,7 @@ export const act3: Scene[] = [
     id: "warn_chip",
     art: "verdict", night: true,
     time: "Wed, Dec 23 · 4:41 pm, Pacific",
-    title: "Are you sure?",
+    title: "Console",
     text: "Chip's console is mostly gray. There's a button marked DELETE, a button marked EXPORT CLIENT FILES, and a banner across the top: ALL ACTIVITY IS LOGGED.\n\nA message appears in the corner. “Hi! You're in admin settings,” writes Chip. “What are we working on today?”",
     choices: [
       {

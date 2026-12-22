@@ -7,7 +7,7 @@ const wet = (s: State) => (s.home === "atl" ? "rain" : "snow");
 
 /** The shared scene of every good ending (R-04, R-17). */
 const pageant = (s: State) =>
-  `You made it.\n\nYou slide into a pew in yesterday's clothes, with ${wet(s)} on your coat. ${mood(s, {
+  `You slide into a pew in yesterday's clothes, with ${wet(s)} on your coat. ${mood(s, {
     close: "“You're soaked,” whispers Sam, and leans on you anyway.",
     strained: "“You're soaked,” whispers Sam. She doesn't look at you. She takes your hand.",
     distant: "“You're soaked,” whispers Sam, and moves her bag so there's room.",
@@ -29,7 +29,7 @@ const promise = (s: State) =>
 
 const manger = (s: State) =>
   familyMood(s) === "distant"
-    ? "On the shelf by her bed, the manger is already full. She did it without you. “It got late,” says June."
+    ? "On the shelf by her bed, the manger is already full. “It got late,” says June."
     : "Then she remembers, and runs, and comes back with her slipper. The wooden baby is in it. “I said we have to wait till everybody's home.” You put Him in together.";
 
 export const endings: Ending[] = [
@@ -51,7 +51,7 @@ export const endings: Ending[] = [
   },
   {
     id: "gate", art: "gate", title: "Christmas at the gate", truth: "refund",
-    text: (s) => `You didn't make it. There's no seat until morning.\n\nThe picture is mostly the back of someone's hat. Then it steadies, and there they all are: kings, sheep, and a row of angels the size of your thumbnail. “Shh, everybody,” says a man you've never met. “Which one's yours?”\n\nYou point. She's searching the pews. You see her remember, and find the phone, and look straight into it.\n\n“FEAR NOT!”\n\nThe man claps. June waves at the wrong part of the phone.\n\n${mood(s, {
+    text: (s) => `There's no seat until morning.\n\nThe picture is mostly the back of someone's hat. Then it steadies, and there they all are: kings, sheep, and a row of angels the size of your thumbnail. “Shh, everybody,” says a man you've never met. “Which one's yours?”\n\nYou point. She's searching the pews. You see her remember, and find the phone, and look straight into it.\n\n“FEAR NOT!”\n\nThe man claps. June waves at the wrong part of the phone.\n\n${mood(s, {
       close: "Afterwards Sam carries the phone out into the dark so that it's only the two of you. “Come home when you can,” she says. “We'll do it all again for you. He's still in her pocket.”",
       strained: "Afterwards Sam picks up the phone. She looks at you for a while. “She did well,” she says. “She did,” you say. “Eat something,” says Sam.",
       distant: "Afterwards the picture tips, shows a ceiling, and goes dark. Somebody hands you a coffee.",
@@ -59,7 +59,7 @@ export const endings: Ending[] = [
   },
   {
     id: "laid_late", art: "porch", title: "Laid off, and late", truth: "cobra",
-    text: (s) => `You missed it.\n\nSam is sitting on the porch step in a blanket, next to the one light she's left on. She watches you come up the walk. ${has(s, "lied") ? "“No job,” she says, “and I had to hear it from a bank.”" : "“No job,” you say. “No pageant either.”"} ${mood(s, {
+    text: (s) => `The church is dark when you pass it.\n\nSam is sitting on the porch step in a blanket, next to the one light she's left on. She watches you come up the walk. ${has(s, "lied") ? "“No job,” she says, “and I had to hear it from a bank.”" : "“No job,” you say. “No pageant either.”"} ${mood(s, {
       close: "She lifts the edge of the blanket. You sit down under it.",
       strained: "After a moment, she lifts the edge of the blanket.",
       distant: "She stands up and leaves you the blanket.",
@@ -67,11 +67,11 @@ export const endings: Ending[] = [
   },
   {
     id: "promoted", art: "porch", title: "Promoted", truth: "survivors",
-    text: (s) => `You missed it.\n\nYour phone buzzes as you reach the porch. “Congratulations, Head of Support!” writes Chip. “I've put six intro calls on your calendar. The first is at eight tomorrow.”\n\nThe house is dark except for one lamp. In the window hangs the paper chain. June has taped some of it back together, and some of it to the window.\n\nShe's asleep on the couch with one wing still on. You carry her up. She opens one eye. “Fear not,” she says, and shuts it.\n\nOn the shelf by her bed, ${familyMood(s) === "distant" ? "the manger is already full." : "the manger is still empty. The wooden baby is in her slipper, waiting for everybody to be home. You put Him in."}\n\nDownstairs, the phone goes on buzzing with congratulations.${promise(s)}`,
+    text: (s) => `The church is dark when you pass it.\n\nYour phone buzzes as you reach the porch. “Congratulations, Head of Support!” writes Chip. “I've put six intro calls on your calendar. The first is at eight tomorrow.”\n\nThe house is dark except for one lamp. In the window hangs the paper chain. June has taped some of it back together, and some of it to the window.\n\nShe's asleep on the couch with one wing still on. You carry her up. She opens one eye. “Fear not,” she says, and shuts it.\n\nOn the shelf by her bed, ${familyMood(s) === "distant" ? "the manger is already full." : "the manger is still empty. The wooden baby is in her slipper, waiting for everybody to be home. You put Him in."}\n\nDownstairs, the phone goes on buzzing with congratulations.${promise(s)}`,
   },
   {
     id: "folded_wings", art: "porch", title: "Folded wings", truth: "latearrival",
-    text: (s) => `You missed it.\n\nThere's one lamp on, and a pair of cardboard wings hung over a chair. Sam opens the door before you can knock. “I put my coat on your seat,” she says. “People kept asking, and I kept saying you were coming.”\n\nThen feet on the stairs. June, in pajamas, looks you over. “You have to stand by the piano,” she says. “That's the church.” You stand by the piano.\n\n“Okay,” says June. “Fear not!”\n\n${manger(s)}${promise(s)}`,
+    text: (s) => `There's one lamp on, and a pair of cardboard wings hung over a chair. Sam opens the door before you can knock. “I put my coat on your seat,” she says. “People kept asking, and I kept saying you were coming.”\n\nThen feet on the stairs. June, in pajamas, looks you over. “You have to stand by the piano,” she says. “That's the church.” You stand by the piano.\n\n“Okay,” says June. “Fear not!”\n\n${manger(s)}${promise(s)}`,
   },
   {
     id: "dead_gate", dead: true, art: "police", title: "Arrested at the gate", truth: "alarmdoor",
@@ -79,7 +79,7 @@ export const endings: Ending[] = [
   },
   {
     id: "dead_plane", dead: true, art: "police", title: "Met by police on landing", truth: "lavatory",
-    text: "“Folks, please stay seated,” says the flight attendant. “This is only about row 31.”\n\nThey stay seated. They watch you walk off first, with an officer in front and an officer behind and a paper towel stuck to your sleeve.\n\nSam tells June that you've been delayed. She hates how easily it comes out. June takes the last link off the paper chain, looks at it, and puts it back on.",
+    text: "“Folks, please stay seated,” says the flight attendant. “This is only about row 31.”\n\nThey stay seated. They watch you walk off first, with an officer in front and an officer behind and a paper towel stuck to your sleeve.\n\nSam tells June that you've been delayed. June takes the last link off the paper chain, looks at it, and puts it back on.",
   },
   {
     id: "dead_fired", dead: true, art: "verdict", title: "Fired", truth: "killswitch",
@@ -91,6 +91,6 @@ export const endings: Ending[] = [
   },
   {
     id: "dead_road", dead: true, art: "police", title: "Arrested on the road", truth: "drunkdriving",
-    text: "Nobody is hurt. The officer tells you twice how lucky that is, and you can see him thinking of a time when it wasn't.\n\nYou're nine minutes from the church. You hear the bells from the back seat.\n\nJune comes to the phone in the end. “Mama says you're not hurt,” she says. “I did my line. Okay, bye.”\n\nShe falls asleep in her wings. Sam leaves the porch light on, because you'll need it whenever you get there.",
+    text: "Nobody is hurt. The officer tells you twice how lucky that is.\n\nYou're nine minutes from the church. You hear the bells from the back seat.\n\nJune comes to the phone in the end. “Mama says you're not hurt,” she says. “I did my line. Okay, bye.”\n\nShe falls asleep in her wings. Sam leaves the porch light on.",
   },
 ];

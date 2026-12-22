@@ -7,9 +7,7 @@ const clock = (s: State) => {
   const h = [13, 15, 17][Math.min(Math.max(s.slot, 0), 2)] + { atl: 0, buf: 0.5, tvc: 0 }[s.home];
   return `${Math.floor(h) - 12}:${h % 1 ? "30" : "00"} pm`;
 };
-const last = (s: State) => s.slot >= 2;
 const arrive = (s: State) => endingFor(s);
-const PLACE: Record<Home, string> = { atl: "on the train", buf: "at the curb", tvc: "by the fire" };
 
 /** June's call from the church, the same question in every city. */
 function callChoices(home: Home, truth: string, practise: string, ring: string): Scene["choices"] {
@@ -21,19 +19,18 @@ function callChoices(home: Home, truth: string, practise: string, ring: string):
     {
       id: "promise", label: "“Almost! I'll be there. I promise.”",
       fx: { family: 5, spirits: 5, flags: ["promised"] },
-      out: "June cheers, and you hear her tell a shepherd. Sam takes the phone. “Did you just promise her?” You did.", to: `last_${home}`,
+      out: "June cheers, and you hear her tell a shepherd. Sam takes the phone. “Did you just promise her?”", to: `last_${home}`,
     },
     {
-      id: "practise", earned: true, when: upbeat, label: `Tell her the truth, then practice “Fear not!” together, out loud, ${PLACE[home]}`,
+      id: "practise", earned: true, when: upbeat, label: "Practice “Fear not!” with her, out loud",
       fx: { family: 15, spirits: 10 }, out: practise, to: `last_${home}`,
     },
     {
-      id: "ring", label: "Say you'll call back. When she tries again, let it ring.",
+      id: "ring", label: "Say you'll call back",
       fx: { family: -15, spirits: -5, lost: -0.5 }, out: ring, to: `last_${home}`,
     },
   ];
 }
-const hurry = (s: State) => (last(s) ? "The pageant starts at six. You can feel every minute." : "The pageant is at six. That should be enough.");
 
 export const act5: Scene[] = [
   {
@@ -42,7 +39,7 @@ export const act5: Scene[] = [
     time: (s) => `Thu, Dec 24 · ${clock(s)}`,
     title: "The Plane Train",
     text: (s) =>
-      `Atlanta, the world's busiest airport. You squeeze onto the Plane Train beside Cedric, who pushes wheelchairs here and is arguing on the phone. “I was the front last year,” he says. His church's pageant is tonight, and he's the back half of the camel. The whole car smells of somebody's lemon pepper wings.\n\nTwo stops from the exit, June calls. She's at the church for rehearsal, wings on, ear better. “I have Baby Jesus in my pocket, from my stable. I'm saving Him.” Then: “Are you in the car?”`,
+      `Atlanta. You squeeze onto the Plane Train beside Cedric, who pushes wheelchairs here and is arguing on the phone. “I was the front last year,” he says. His church's pageant is tonight, and he's the back half of the camel. The whole car smells of somebody's lemon pepper wings.\n\nTwo stops from the exit, June calls. She's at the church for rehearsal, wings on, ear better. “I have Baby Jesus in my pocket, from my stable. I'm saving Him.” Then: “Are you in the car?”`,
     choices: callChoices("atl",
       "She announces this to the whole church hall. Sam takes the phone. “Okay,” she says. “Text me when you're moving.”",
       "“FEAR NOT!” you yell, and a man takes out his earbuds. “He was a little scared,” says June, satisfied.",
@@ -53,10 +50,10 @@ export const act5: Scene[] = [
     art: "atl",
     time: "Thu, Dec 24",
     title: "The last eleven miles",
-    text: (s) => `It's sixty degrees out, and the traffic is bad.\n\n${hurry(s)}`,
+    text: "It's sixty degrees out, and the traffic is bad. The pageant is at six.",
     choices: [
       {
-        id: "ride", cost: 85, label: "Take a rideshare, at Christmas Eve prices",
+        id: "ride", cost: 85, label: "Take a rideshare",
         fx: { spirits: 5, lost: 0.5 }, out: "Half an hour. Your driver ranks every late-night waffle house between here and the church, with reasons.", to: arrive,
       },
       {
@@ -64,7 +61,7 @@ export const act5: Scene[] = [
         fx: { family: 5, lost: 1 }, out: "An hour, door to door. Sam's brother has a truck, and talks about the truck.", to: arrive,
       },
       {
-        id: "van", label: "Wait at the curb for Cedric's church van. It's free.",
+        id: "van", label: "Wait at the curb for Cedric's church van",
         fx: { spirits: 10, lost: 2 }, out: "Two hours and nine stops, with a camel costume across your knees. The singing is very good.", to: arrive,
       },
       {
@@ -83,30 +80,30 @@ export const act5: Scene[] = [
     choices: callChoices("buf",
       "“Okay. I'll look at the door.” Sam comes on. “Use the side one,” she says. “The front's all ice.”",
       "She shouts it, you shout it, and somebody digging out a car shouts it back. “Who was that?” says June. “A man with a shovel,” you say.",
-      "You save a few minutes. At the church, Sam tells June you must be driving, and hopes it's true."),
+      "You save a few minutes. At the church, Sam tells June you must be driving."),
   },
   {
     id: "last_buf",
     art: "buf",
     time: "Thu, Dec 24",
     title: "Lake effect",
-    text: (s) => `The church is nine miles off, and the plows can't keep up.\n\n${hurry(s)}`,
+    text: "The church is nine miles off, and the plows can't keep up. The pageant is at six.",
     choices: [
       {
-        id: "ride", cost: 85, label: "Pay the storm price for a rideshare",
-        out: "She grew up driving in this. Football radio, both hands on the wheel, no time lost.", to: arrive,
+        id: "ride", cost: 85, label: "Take a rideshare",
+        out: "She grew up driving in this. Football radio, both hands on the wheel.", to: arrive,
       },
       {
-        id: "gus", label: "Ride with Gus and his plow",
-        fx: { spirits: 10, family: 5, lost: 1 }, out: "It takes an extra hour, because he clears every dark driveway on the way. He tells you what your street has been doing while you were gone.", to: arrive,
+        id: "gus", label: "Ride Gus's route with him",
+        fx: { spirits: 10, family: 5, lost: 1 }, out: "He clears every dark driveway on the way. He tells you what your street has been doing while you were gone.", to: arrive,
       },
       {
-        id: "dig", label: "Grab a shovel and help dig out the stuck car",
+        id: "dig", label: "Grab a shovel and help dig out a stuck car",
         fx: { spirits: -5, lost: 0.5 }, out: "Twenty minutes, two wet feet, no names. “Where you headed?” says the driver. She's going right past your church.", to: arrive,
       },
       {
-        id: "drink", warn: true, cost: 30, label: "Two hot toddies to warm up, then a rental car",
-        out: "They're very good toddies.", to: "warn_road",
+        id: "drink", warn: true, cost: 30, label: (s) => (has(s, "drive") ? "Warm up at the bar, then rent the car again" : "Warm up at the bar, then get a rental car"),
+        out: "Two hot toddies. They're very good.", to: "warn_road",
       },
     ],
   },
@@ -127,15 +124,15 @@ export const act5: Scene[] = [
     art: "tvc",
     time: "Thu, Dec 24",
     title: "Thirty miles of bay",
-    text: (s) => `The church is thirty snowy miles up the bay.\n\n${hurry(s)}`,
+    text: "The church is thirty miles up the bay. The pageant is at six.",
     choices: [
       {
         id: "ride", cost: 140, label: "Take the only rideshare in the county",
-        out: "Snow tires, a thermos, and no small talk. You lose no time at all.", to: arrive,
+        out: "Snow tires, a thermos, and no small talk.", to: arrive,
       },
       {
         id: "dale", label: "Wait for Sam's cousin Dale and his truck",
-        fx: { family: 5, spirits: 5, lost: 1 }, out: "It costs you an hour. Dale stops for every car in a ditch, and you get out and push.", to: arrive,
+        fx: { family: 5, spirits: 5, lost: 1 }, out: "Dale stops for every car in a ditch, and you get out and push.", to: arrive,
       },
       {
         id: "euchre", label: "Sit in as fourth at the euchre table, then ride in their carpool",
@@ -146,8 +143,8 @@ export const act5: Scene[] = [
         to: arrive,
       },
       {
-        id: "drink", warn: true, cost: 24, label: "Two hot toddies for your nerves, then rent the last car",
-        out: "They're very good toddies.", to: "warn_road",
+        id: "drink", warn: true, cost: 24, label: (s) => (has(s, "drive") ? "Warm up at the bar, then rent the car again" : "Warm up at the bar, then rent the last car"),
+        out: "Two hot toddies. They're very good.", to: "warn_road",
       },
     ],
   },
@@ -175,12 +172,12 @@ export const act5: Scene[] = [
       `You know which outlets work by now. You know every flight to ${CITY[s.home]}, and you watch each one go. At four you were number nine. Now you're number four, and there are no more planes today.\n\nSam calls. “She's in the hall with the other angels,” she says. “She has the baby from her stable in her pocket. She's saving Him till you're home. I can prop the phone on the pew. If you want.”`,
     choices: [
       {
-        id: "together", label: "Prop your phone on the suitcase, and ask the people next to you if they'd like to see an angel",
-        fx: { family: 10, spirits: 10 }, out: "They would. They bring their chairs.", to: arrive,
+        id: "together", label: "Prop the phone where the whole row can see",
+        fx: { family: 10, spirits: 10 }, out: "People come and stand behind you.", to: arrive,
       },
       {
         id: "alone", label: "Watch it by yourself, with the sound low",
-        fx: { family: 5, spirits: -5 }, out: "You turn toward the window and hold the phone close. After a minute, you notice that the row behind you has stopped talking so that you can hear.", to: arrive,
+        fx: { family: 5, spirits: -5 }, out: "You turn toward the window and hold the phone close. After a minute, the row behind you stops talking.", to: arrive,
       },
       {
         id: "desk", label: "Try the desk one more time instead",

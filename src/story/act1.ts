@@ -30,7 +30,7 @@ export const act1: Scene[] = [
     time: "Tue, Dec 22 · 6:10 pm",
     title: "A helping hand",
     text: (s) =>
-      `Day eleven of a two-week “in-person sprint” in San Francisco. You look after customers at Brightsprocket, which makes software that reminds people about the dentist.\n\nHome is ${CITY[s.home]}, where your wife Sam is doing everything alone. June, who is four, is an angel in the church pageant, at six on Christmas Eve. She has one line: “Fear not!”\n\nYour laptop chimes. “Hi! I'm Chip, your new AI teammate. Dana said you could use a hand while you're away, so I answered fourteen of your emails.” You check. They're good. One of them has a joke in it.\n\nThe message underneath is a memo to all staff. There will be layoffs. The list is final at five tomorrow, Pacific.`,
+      `Day eleven of a two-week “in-person sprint” in San Francisco. You work in customer support at Brightsprocket, which makes dental-reminder software.\n\nHome is ${CITY[s.home]}, with your wife, Sam, and June, who is four and an angel in the church pageant, at six on Christmas Eve. She has one line: “Fear not!”\n\nYour laptop chimes. “Hi! I'm Chip, your new AI teammate. Dana said you could use a hand while you're away, so I answered fourteen of your emails.” You check. They're good. One of them has a joke in it.\n\nUnderneath is an all-staff memo about layoffs. The list is final at five tomorrow, Pacific.`,
     choices: [
       {
         id: "teach", label: "Walk Chip through your customers",
@@ -59,43 +59,43 @@ export const act1: Scene[] = [
     time: "Tue, Dec 22 · 7:40 pm",
     title: "Booking the flight",
     text: (s) =>
-      `For short trips you liked Phantom Air: no legroom, no snacks, forty dollars. Phantom folded in May, and everyone else noticed. Fares are up by almost a third.\n\n` +
+      `Phantom Air, your usual forty-dollar misery, folded in May. Fares are up by almost a third.\n\n` +
       (atl(s)
-        ? "Atlanta is Peachline's fortress hub, so there are plenty of flights and none are cheap. Oddly, a ticket to Orlando that changes planes in Atlanta costs far less than one that stops there."
+        ? "Peachline owns Atlanta, and prices it that way. Orlando, with a change in Atlanta, is $250 less."
         : buf(s)
-          ? "Nobody hubs in Buffalo, so you'll have to change planes somewhere snowy."
-          : "Traverse City gets a handful of small jets a day in winter. Every route goes through somebody's snowy hub."),
+          ? "From here, Buffalo means Detroit or Chicago."
+          : "From here, Traverse City means Detroit or Chicago, and then a very small jet."),
     choices: [
       {
         id: "nonstop", when: atl, cost: 590, label: "Peachline nonstop to Atlanta",
         apply: bookVia(590, [{ airline: "peachline", from: "sfo", to: "atl" }], "nonstop"),
-        out: "One flight, no connections. You go to bed feeling organized.", to: "second",
+        out: "You get the last aisle seat.", to: "second",
       },
       {
         id: "hidden", when: atl, cost: 340, label: "Peachline to Orlando, and get off in Atlanta",
         apply: bookVia(340, [{ airline: "peachline", from: "sfo", to: "atl" }, { airline: "peachline", from: "atl", to: "mco" }], "hidden"),
-        out: "The hidden-city trick. It's legal, it's against the airline's rules, and it only works if nothing changes.",
+        out: "Carry-on only. You don't mention it to Peachline.",
         to: "second", facts: ["hiddencity"],
       },
       {
         id: "peachbuf", when: (s) => !atl(s), cost: (s) => (buf(s) ? 520 : 610),
-        label: "Peachline via its Detroit hub",
+        label: "Peachline via Detroit",
         apply: (s) => book("peachline", "dtw", buf(s) ? 520 : 610)(s),
-        out: "Detroit in December. You add a hat to the bag.", to: "second",
+        out: "You add a hat to the bag.", to: "second",
       },
       {
-        id: "unison", cost: (s) => (atl(s) ? 470 : buf(s) ? 460 : 570), label: "Unison Air via its Chicago hub",
+        id: "unison", cost: (s) => (atl(s) ? 470 : buf(s) ? 460 : 570), label: "Unison Air via O'Hare",
         apply: (s) => book("unison", "ord", atl(s) ? 470 : buf(s) ? 460 : 570)(s),
-        out: "Chicago O'Hare, two days before Christmas. You add a book to the bag.", to: "second",
+        out: "You add a book to the bag.", to: "second",
       },
       {
-        id: "amerigo", cost: (s) => (atl(s) ? 450 : buf(s) ? 430 : 540), label: "Amerigo via its Chicago hub",
+        id: "amerigo", cost: (s) => (atl(s) ? 450 : buf(s) ? 430 : 540), label: "Amerigo via O'Hare",
         apply: (s) => book("amerigo", "ord", atl(s) ? 450 : buf(s) ? 430 : 540)(s),
-        out: "Chicago O'Hare, two days before Christmas. You add snacks to the bag.", to: "second",
+        out: "You add a book to the bag, and then a second one.", to: "second",
       },
       {
         id: "miles", when: (s) => !atl(s) && has(s, "miles"), cost: 6,
-        label: "Burn all your Peachline miles, and pay just the tax",
+        label: "Burn all your Peachline miles on a seat via Detroit",
         apply: (s) => {
           book("peachline", "dtw", 0)(s);
           s.flags = s.flags.filter((f) => f !== "miles");
@@ -111,18 +111,18 @@ export const act1: Scene[] = [
     time: "Tue, Dec 22 · 9:15 pm",
     title: "Sam calls",
     text:
-      "The moment you book, a better flight appears for $80 less. A travel influencer is shouting that you can always cancel free within 24 hours. Then the phone rings.\n\n“She won't sleep,” Sam says. It's past midnight there. “Her ear hurts, and the furnace is making that noise. She wants to count the paper chain.”\n\nA small, hoarse voice: “Is it two? I set up the stable. The ox and the donkey are there, but the manger's empty. Mama says not till Christmas. That's when He came Himself. The donkey fell over. Are you coming?”",
+      "The moment you book, a better flight appears for $80 less. A travel influencer says you can always cancel free within 24 hours. Then the phone rings.\n\n“She won't sleep,” Sam says. It's past midnight there. “Her ear hurts, and the furnace is making that noise. She wants to count the paper chain.”\n\nA small, hoarse voice: “Is it two? I set up the stable. The ox and the donkey are there, but the manger's empty. Mama says not till Christmas. That's when He came Himself. The donkey fell over. Are you coming?”",
     choices: [
       {
-        id: "june", label: "Forget the fare. Count the links with June until she falls asleep.",
+        id: "june", label: "Count the links with June",
         fx: { family: 20, spirits: 5, flags: ["promised"] },
         out: "Two links. “I'm coming,” you promise. She wants to count them again. She's asleep by “one”. “Thank you,” whispers Sam. “I'm going to lie down on this floor.”",
         to: "sync",
       },
       {
-        id: "cancel", label: "“One sec, honey,” and cancel to grab the cheaper seat",
+        id: "cancel", label: "Cancel and switch",
         cost: (s) => (s.fare > 0 ? 60 : 0), fx: { spirits: -10, family: -10 },
-        out: "The 24-hour rule only covers trips booked at least a week ahead. The fee is real, the cheap seat is gone, and you end up back on your old flight. “She fell asleep waiting,” says Sam.",
+        out: (s) => `Not for a flight tomorrow, it turns out. The cheap seat is gone, and you're back on your old one${s.fare > 0 ? ", less the fee" : ""}. “She fell asleep waiting,” says Sam.`,
         to: "sync", facts: ["rule24"],
       },
       {

@@ -19,11 +19,7 @@ let shownAt = 0;
 
 const app = $("#app");
 const TOTAL = Object.keys(story.endings).length;
-const HOMES: [Home, string][] = [
-  ["atl", "A giant hub. Plenty of flights, plenty of traffic."],
-  ["buf", "Lake-effect snow, and neighbors with shovels."],
-  ["tvc", "A tiny airport up north. The hardest way home."],
-];
+const HOMES: Home[] = ["atl", "buf", "tvc"];
 
 function show(next: State) {
   state = next;
@@ -56,14 +52,14 @@ function start(focus = false) {
     h("main", {},
       art("manger", "buf"),
       title,
-      h("p", { class: "lead" }, "It's December 22, 2026, and you're at work in San Francisco. Your daughter is an angel in the church pageant at six on Christmas Eve. Get home."),
+      h("p", { class: "lead" }, "It's December 22, 2026, and you're at work in San Francisco. Your daughter is an angel in the church pageant at six on Christmas Eve."),
       unfinished && button("primary", `Continue your trip to ${CITY[unfinished.home]}`, () => play(unfinished)),
-      h("h2", {}, unfinished ? "Or start again. Where's home?" : "Where's home?"),
-      h("div", { class: "choices" }, ...HOMES.map(([home, note], i) =>
+      h("h2", {}, unfinished ? "New game. Where's home?" : "Where's home?"),
+      h("div", { class: "choices" }, ...HOMES.map((home, i) =>
         h("button", { class: "choice", type: "button", "data-key": i + 1, onclick: () => begin(home) },
           h("span", { class: "key", "aria-hidden": "true" }, String(i + 1)),
-          h("span", {}, h("b", {}, CITY[home]), h("span", { class: "small" }, note))))),
-      h("p", { class: "small after" }, "About 10 minutes. Rated PG-13, for some mild adult themes and a few very bad decisions."),
+          h("b", {}, CITY[home])))),
+      h("p", { class: "small after" }, "About 10 minutes. Rated PG-13."),
       foundLine()));
 }
 
@@ -138,11 +134,11 @@ function finish(s: State): (HTMLElement | null)[] {
 async function send(s: State, said: HTMLElement) {
   const text = shareText(s, location.origin + location.pathname);
   const outcome = await shareOrCopy(text, browserShareEnv(app));
-  if (outcome === "copied") fill(said, h("p", {}, "Copied. Paste it anywhere."));
+  if (outcome === "copied") fill(said, h("p", {}, "Copied."));
   else if (outcome === "manual") {
     const box = h("textarea", { readonly: true, rows: 5, "aria-label": "Your result, to copy" });
     box.value = text;
-    fill(said, h("p", {}, "Your browser wouldn't copy it. Here it is to copy yourself:"), box);
+    fill(said, h("p", {}, "Couldn't copy. Here's the text:"), box);
     box.focus();
     box.select();
   } else fill(said);

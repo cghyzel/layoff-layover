@@ -41,7 +41,7 @@ describe("length and endings", () => {
     for (const { end } of careful) expect(GOOD_ENDINGS.includes(end.scene)).toBe(!stuck(end) && arrivalHour(end) <= CURTAIN);
     for (const e of endings.filter((x) => !x.dead)) {
       const opening = val(e.text, base("buf"));
-      expect(opening).toMatch(GOOD_ENDINGS.includes(e.id) ? /^You made it\./ : /^You (missed it|didn't make it)\./);
+      expect(opening).toMatch(GOOD_ENDINGS.includes(e.id) ? /^You slide into a pew/ : /^(The church is dark|There's no seat until morning|There's one lamp on, and a pair of cardboard wings)/);
     }
   });
 });

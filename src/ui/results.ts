@@ -29,4 +29,4 @@ export const tripFacts = (s: State): Fact[] => facts.filter((f) => s.facts.inclu
 
 /** R-25 */
 export const DISCLAIMER = `The airlines are invented, but they fly real routes: ${Object.values(AIRLINES)
-  .map((a) => `${a.name} stands in for ${a.real}`).join(", ")}, and Phantom Air for Spirit Airlines. The storm, the people and everything they say are made up.`;
+  .map((a) => `${a.name} stands in for ${a.real}`).join(", ")}, and Phantom Air for Spirit Airlines. The storm, the people and everything they say are made up, and so is Brightsprocket.`;
