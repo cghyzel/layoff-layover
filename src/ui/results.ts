@@ -1,4 +1,4 @@
-import { GOOD_ENDINGS, has } from "../core/engine";
+import { GOOD_ENDINGS, has, val } from "../core/engine";
 import type { State } from "../core/types";
 import { story } from "../story";
 import { type Fact, facts } from "../story/facts";
@@ -18,7 +18,7 @@ function work(s: State): string {
 export function shareText(s: State, url: string): string {
   const went = s.rewinds ? ` Went back ${times(s.rewinds)}.` : "";
   const trip = madeIt(s) ? `Home to ${CITY[s.home]} in time for the pageant.` : `Didn't get home to ${CITY[s.home]} in time for the pageant.`;
-  return `Layoff Layover: “${story.endings[s.scene].title}”\n${trip} ${work(s)}, ${dollars(s.money)} left.${went}\n${url}`;
+  return `Layoff Layover: “${val(story.endings[s.scene].title, s)}”\n${trip} ${work(s)}, ${dollars(s.money)} left.${went}\n${url}`;
 }
 
 /** R-21: the true story that belongs to this ending. */

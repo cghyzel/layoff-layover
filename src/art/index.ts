@@ -1,5 +1,5 @@
 import type { Backdrop, Home } from "../core/types";
-import { type Art, svg, weather } from "./cartoon";
+import { type Art, svg, weather } from "./poster";
 
 const files = import.meta.glob<{ art: Record<string, Art> }>("./scenes/*.ts", { eager: true });
 const draw: Record<string, Art> = Object.assign({}, ...Object.values(files).map((f) => f.art));
@@ -10,7 +10,7 @@ export const ALT: Record<Backdrop, string> = {
   map: "A map of the United States with flight paths home from San Francisco through Chicago and Detroit.",
   manger: "June's toy stable, with an ox, a donkey and an empty manger. June lies awake beside it, holding her sore ear.",
   sfo: "San Francisco airport: a bright glass terminal with the bay and hills outside.",
-  "sfo-calls": "You at San Francisco airport with two calls at once: June in her angel wings, and Chip.",
+  "sfo-calls": "You at San Francisco airport with two calls at once: June in her angel wings on your phone, and Chip on your laptop.",
   cabin: "Inside a full airplane, somewhere over the middle of the country.",
   ord: "The walkway tunnel at Chicago O'Hare, under waves of colored neon.",
   dtw: "Detroit airport's long concourse, with the red tram passing overhead.",

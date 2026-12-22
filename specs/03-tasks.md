@@ -5,7 +5,7 @@
 - [x] T-03 Rules engine and tests — R-02 – R-13
 - [x] T-04 Story, network and facts — R-01, R-20 – R-31, R-40
 - [x] T-05 Screen, saves and sharing — R-41, R-50 – R-63
-- [x] T-06 Cartoon art — R-30, R-61
+- [x] T-06 Poster art — R-30, R-61
 - [ ] T-07 Walk `manual-checks.md`
 - [x] T-08 Publish and add the card to cghyzel.github.io — R-70, R-71
 
@@ -38,4 +38,11 @@
 | Facts | On-time figures not used for “Folded wings” | The government's data site was down on the day, so the note uses the rule on delays instead. |
 | Voice | Rewritten after six playtests to be plainer (R-32): Chip has no inner life, June wants ordinary things, locals have their own problems, and most closing one-liners are cut. June now says “You came” | Owner wants it less cringe. |
 | Voice | Hand-holding cut after four more playtests (R-33): no blurbs under the three homes, endings don't announce themselves, labels don't signal the right answer, notes give facts but no advice | Owner: the game shouldn't baby the player. |
+| Swarm | After 20 playtests: the endings, Dana's message and the morning remember what you did (R-34) | 14 of 20 asked for the endings to change, 5 for Dana's message, and “choices mattered” scored 5.7, the lowest of six ratings. Sam says one true thing in the pew; June still forgives. |
+| Swarm | You keep the rental car, sleep no longer breaks the clock, June has an ear infection without a fever, and you can tell Sam about the job after hiding it (R-35) | Logic holes several players found separately. |
+| Swarm | Each church has its own pageant details, and strangers rotate from game to game | About half skimmed their second game. |
+| Swarm | Not done: making money tighter, adding a second overnight story, explaining local foods | One or two votes each, or against R-33. |
+| Swarm | After 20 more playtests, some of them deliberately unreasonable: putting work first now costs you June's line in the pageant (R-36), money is tighter, late flights are explained, and more details rotate | “Choices mattered” was again the lowest score: 6.9 from the 13 reasonable players, 4.3 from the 7 unreasonable. Enjoyment was 8.2 and 6.3. |
+| Art | Repainted in the manner of 1940s travel posters, replacing the cartoon: no outlines, muted inks, natural proportions, one light with a hard shadow side. Reviewed by five critics | Owner's choice: more realistic. |
+| Endings | Found endings can be reopened, each with the player's own latest trip | Owner's request. Saves from before this keep their endings; those are shown with a plain version of the trip. |
 | Scope | No sound, offline install or animated card clip in v1 | Live by Christmas Eve. |

@@ -53,7 +53,7 @@ describe("fairness", () => {
   });
   it("R-05: a broke, exhausted player always has a choice in every scene", () => {
     for (const home of HOMES) for (const s of scenes) {
-      if (s.id === "fares") continue; // Always reached with the full $1,000.
+      if (s.id === "fares") continue; // Always reached with the full $800.
       const state = base(home, { scene: s.id, money: 0, spirits: 1, hub: "dtw", flags: [] });
       expect(visibleChoices(state, story).some((c) => c.affordable && !c.choice.warn), s.id).toBe(true);
     }
@@ -115,6 +115,63 @@ describe("family and tone", () => {
     for (const r of careful) {
       const seen = r.trail.map((t) => t.scene);
       for (const act of [["second"], ["sync"], ["deadline"], ["watch"], ["home_atl", "home_buf", "home_tvc", "standby_day"]]) expect(act.some((x) => seen.includes(x))).toBe(true);
+    }
+  });
+  it("R-34: Dana's message depends on the page you sent, kept or laid off", () => {
+    for (const id of ["verdict_kept", "verdict_laid"]) {
+      const said = ["wrote", "chipwrote", "console", "owned_up", "blank"].map((f) => val(story.scenes[id].text, base("buf", { flags: [f] })));
+      expect(new Set(said).size, id).toBe(5);
+    }
+  });
+  it("R-34: the pageant remembers the bar, the unplayed message, the call you dropped and who drove you", () => {
+    const at = (home: Home, ...flags: string[]) => val(story.endings.front_row.text, base(home, { flags, family: 50 }));
+    expect(at("buf", "bar")).toContain("I could hear a bar last night");
+    expect(at("buf", "unplayed")).toMatch(/Did you get my message\?.*hold Him till we get home/s);
+    expect(at("buf", "wrote")).toContain("call me right back");
+    expect(at("buf", "by_gus")).toContain("Gus");
+    expect(at("buf")).not.toMatch(/bar last night|my message|right back|Gus/);
+    expect(new Set(HOMES.map((h) => at(h))).size).toBe(3);
+  });
+  it("R-34: the layoff you hid can be admitted by phone, and only then does the pew let it go", () => {
+    const seen = careful.filter((r) => r.end.scene === "laid_landed");
+    expect(seen.some((r) => r.trail.some((t) => t.choice === "job"))).toBe(true);
+    expect(seen.some((r) => r.trail.some((t) => t.choice === "bank"))).toBe(true);
+    for (const { end } of seen) {
+      const open = end.flags.includes("lied") && !end.flags.includes("owned");
+      expect(val(story.endings.laid_landed.text, end).includes("bank thing")).toBe(open);
+    }
+  });
+  it("R-36: putting work first all trip means missing June's line, but not June", () => {
+    const busy = ["w_sync", "w_hub", "covered"];
+    const text = val(story.endings.front_row.text, base("buf", { flags: busy }));
+    expect(text).toContain("You missed it. I was loud.");
+    expect(text).not.toContain("FEAR NOT");
+    expect(val(story.endings.front_row.text, base("buf", { flags: busy.slice(1) }))).toContain("FEAR NOT");
+    expect(careful.some((r) => val(story.endings[r.end.scene].title, r.end) === "The last hymn")).toBe(true);
+  });
+  it("R-36: putting family first gets you there more often than putting work first", () => {
+    const rate = (want: "family" | "job") => {
+      const runs = HOMES.flatMap((h) => Array.from({ length: 400 }, (_, i) => play(h, i, true, want)));
+      return runs.filter((r) => GOOD_ENDINGS.includes(r.end.scene)).length / runs.length;
+    };
+    const [family, job] = [rate("family"), rate("job")];
+    console.log(`on time: family first ${family.toFixed(2)}, work first ${job.toFixed(2)}`);
+    expect(family).toBeGreaterThan(job + 0.1);
+    expect(family).toBeGreaterThan(0.85);
+  });
+  it("R-34: two games in a row never have the same strangers", () => {
+    for (const id of ["cabin", "hub_ord", "hub_dtw", "noroom", "overnight"]) {
+      const read = [7, 8, 9].map((seed) => val(story.scenes[id].text, base("buf", { seed, hub: id === "hub_ord" ? "ord" : "dtw" })));
+      expect(new Set(read).size, id).toBe(3);
+    }
+  });
+  it("R-35: nobody who has landed is stranded again, and a rental car is never handed back", () => {
+    const gate = all.filter((r) => r.end.scene === "gate");
+    expect(gate.filter((r) => r.trail.some((t) => /^home_/.test(t.scene)) || r.end.flags.includes("drive"))).toEqual([]);
+    for (const home of ["buf", "tvc"] as const) {
+      const text = val(story.scenes[`home_${home}`].text, base(home, { flags: ["drive"] }));
+      expect(text).toContain("the car");
+      expect(text).not.toContain("rental");
     }
   });
   it("R-18: earned choices need high spirits, and appear in every act from the airport on", () => {

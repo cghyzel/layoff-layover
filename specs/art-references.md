@@ -1,6 +1,6 @@
 # Art references (R-30)
 
-Backdrops are original cartoon art, drawn in code after looking at these photos on Wikimedia Commons (viewed 2026-12-22).
+Backdrops are original art in the manner of 1940s travel posters, drawn in code after looking at these photos on Wikimedia Commons (viewed 2026-12-22).
 No photo is copied, traced or shipped, and airline logos seen in them are left out.
 
 | Airport | Looked at | What the art keeps |

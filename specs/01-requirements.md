@@ -55,6 +55,13 @@ EARS form. Each requirement has a stable ID; tests are named `R-xx: …`, and an
 - **R-30** Every airport on a route SHALL have its own backdrop, based on real photos listed in `art-references.md`.
 - **R-32** Story text SHALL be plain: Chip never talks about its own feelings, June sounds like a four-year-old, locals
   are busy with their own lives, and no line explains what the scene means.
+- **R-34** THE GAME SHALL show what the player's choices led to: Dana's message SHALL depend on the page they sent, the
+  morning on how they rebooked, and the endings on what they did to Sam and June. June never holds it against them.
+  Two games in a row SHALL have different strangers and details.
+- **R-35** Times, places and belongings SHALL stay consistent: a player who has landed is never stranded again, and one
+  who rents a car keeps it.
+- **R-36** Putting family first SHALL reach the pageant more often than putting work first. IF the player put work first
+  at least three times and kept the job, THEN they SHALL arrive after June's line; June SHALL still come to them.
 - **R-33** THE GAME SHALL trust an adult player: no difficulty hints, no common knowledge explained, no choice label that
   judges the choice, and no note that gives advice. Prices, deadlines and unusual rules are given once.
 - **R-31** Every city SHALL have a scene with a local character and at least two cultural details.
@@ -71,6 +78,8 @@ EARS form. Each requirement has a stable ID; tests are named `R-xx: …`, and an
 - **R-53** THE GAME SHALL save after every choice and restore the same scene after a reload.
 - **R-54** IF saved data is missing, corrupt or from another version, THEN THE GAME SHALL start fresh without crashing.
 - **R-55** THE GAME SHALL remember which endings the player has found and show the count, without naming the others.
+- **R-57** WHERE the player has found an ending, THE GAME SHALL let them open it again from the start screen and from any
+  ending, as it went on their latest trip there, without touching a game in progress.
 - **R-56** WHEN the story ends, THE GAME SHALL offer a shareable result that ends with the game's address, and fall back
   to text to copy by hand.
 

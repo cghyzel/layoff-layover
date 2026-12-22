@@ -7,6 +7,7 @@ import { load, save, type Store } from "../src/storage";
 import { scenes, story } from "../src/story";
 import { endings } from "../src/story/endings";
 import { AIRLINES } from "../src/story/network";
+import { type Album, keep, recall } from "../src/ui/album";
 import { DISCLAIMER, endingTruth, shareText, tripFacts } from "../src/ui/results";
 import { shareOrCopy } from "../src/ui/share";
 import { HOMES, play } from "./play";
@@ -17,7 +18,7 @@ const main = readFileSync("src/main.ts", "utf8");
 const memory = (initial: string | null = null): Store & { data: string | null } => ({
   data: initial, getItem() { return this.data; }, setItem(_, v) { this.data = v; },
 });
-const fresh = { state: null, found: [] };
+const fresh = { state: null, found: [], album: {} };
 const base = (over: Partial<State> = {}): State => ({ ...newGame("buf", 1, story), ...over });
 
 describe("saves", () => {
@@ -26,7 +27,7 @@ describe("saves", () => {
       const run = play(home, seed, seed % 2 === 0);
       for (const state of [...run.trail.map((t) => t.state), run.end]) {
         const store = memory();
-        save(store, { state, found: [] });
+        save(store, { ...fresh, state });
         expect(load(store).state).toEqual(state);
       }
     }
@@ -43,7 +44,36 @@ describe("saves", () => {
   });
   it("R-55: found endings are remembered, even when the game itself can't be read", () => {
     const store = memory(JSON.stringify({ state: { version: 0 }, found: ["quit", "quit", "nope", "gate"] }));
-    expect(load(store)).toEqual({ state: null, found: ["quit", "gate"] });
+    expect(load(store)).toEqual({ state: null, found: ["quit", "gate"], album: {} });
+  });
+  it("R-57: a found ending reads the same when reopened, after a reload and another game", () => {
+    let album: Album = {};
+    const texts: Record<string, string> = {};
+    for (const home of HOMES) for (let seed = 0; seed < 150; seed++) {
+      const { end } = play(home, seed, seed % 2 === 0);
+      album = keep(album, end);
+      texts[end.scene] = val(story.endings[end.scene].text, end);
+    }
+    expect(Object.keys(texts).length).toBeGreaterThan(5);
+    const store = memory();
+    save(store, { state: base(), found: Object.keys(texts), album });
+    const back = load(store);
+    expect(back.state).toEqual(base());
+    for (const [id, text] of Object.entries(texts)) expect(val(story.endings[id].text, recall(back.album, id, "atl"))).toBe(text);
+  });
+  it("R-57: endings found before trips were kept can still be opened, and a broken trip doesn't lose the rest", () => {
+    for (const e of endings) for (const home of HOMES) {
+      const s = recall({}, e.id, home);
+      expect(s.scene).toBe(e.id);
+      expect(`${val(e.title, s)} ${val(e.text, s)}`).not.toMatch(/undefined|NaN/);
+    }
+    const good = { ...base(), scene: "dead_gate" };
+    const raw = JSON.stringify({ state: null, found: ["quit", "dead_gate"], album: { quit: { version: 0 }, nope: good, gate: good, dead_gate: good } });
+    expect(load(memory(raw))).toEqual({ state: null, found: ["quit", "dead_gate"], album: { dead_gate: good } });
+  });
+  it("R-55, R-57: the list names only found endings and counts the rest", () => {
+    expect(main).toContain("filter((id) => found.includes(id))");
+    expect(main).toContain("more to find.");
   });
 });
 

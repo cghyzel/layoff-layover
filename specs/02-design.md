@@ -9,11 +9,11 @@ Vite, TypeScript and Vitest, no framework, no runtime dependencies. Same palette
 | `src/core/types.ts` | State, scene, choice and effect types |
 | `src/core/engine.ts` | Pure rules: new game, choose, go back, endings, reading time |
 | `src/story/` | Scenes per act, endings, `facts.ts` (sourced facts), `network.ts` (airlines, hubs, routes) |
-| `src/art/` | Cartoon backdrops and characters drawn in code as SVG, on a 320×180 view |
+| `src/art/` | Pictures in the manner of 1940s travel posters, drawn in code as SVG on a 320×180 view. `poster.ts` holds the inks, figures and light; `scenes/` the pictures |
 | `src/ui/`, `src/main.ts`, `src/storage.ts` | Screen, sharing, saves |
 
 ## Rules
-- Tracked behind the scenes, with only money shown (R-28): money (starts at $1,000), spirits (60 of 100; energy and mood in one), job security (45 of 100),
+- Tracked behind the scenes, with only money shown (R-28): money (starts at $800), spirits (60 of 100; energy and mood in one), job security (45 of 100),
   family (50 of 100; close from 65, distant below 35).
 - `slot` is how many flights you have slipped: 0 is the first seat out on Dec 24, 1 is the next, 2 is the last
   flight, 3 or more means no flight until Christmas Day. Below 0 is an early seat held in reserve, which cancels out a
@@ -37,6 +37,7 @@ Vite, TypeScript and Vitest, no framework, no runtime dependencies. Same palette
 | Promoted | Late, employed, job security 85 or more: the promotion you missed it for |
 | Folded wings | Late, otherwise |
 
+An on-time ending becomes “The last hymn” if you put work first all the way: you arrive after June's line (R-36).
 Every ending closes with lines for a close, strained or distant family (R-14), and remembers a promise made to June.
 
 ## The Incarnation motif (R-27)

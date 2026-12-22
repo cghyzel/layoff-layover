@@ -88,6 +88,6 @@ export type Ending = {
   /** The fact in `facts.ts` that is this ending's own true story (R-21). */
   truth: string;
   art: Dyn<Backdrop>;
-  title: string;
+  title: Dyn<string>;
   text: Dyn<string>;
 };

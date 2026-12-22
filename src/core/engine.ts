@@ -5,7 +5,19 @@ export const CURTAIN = 18;
 export const LAYOFF_LINE = 50;
 export const WORDS_PER_MINUTE = 230;
 export const SECONDS_PER_CHOICE = 6;
-const NAP = "Then you fall asleep sitting up. You wake hours later, one flight further back.";
+/** R-07: what nodding off costs, which depends on whether you're still waiting for a seat. */
+function nap(s: State): string {
+  const again = has(s, "napped") ? " again" : "";
+  s.spirits = 35;
+  s.flags = [...new Set([...s.flags, "napped"])];
+  if (s.scene === "standby_day") return "";
+  if (/^(home_|last_|warn_road)/.test(s.scene)) {
+    s.lost++;
+    return `You sit down for a minute, and your eyes close${again}. It costs you an hour.`;
+  }
+  s.slot++;
+  return `You sit down for a minute, and your eyes close${again}. ${has(s, "drive") ? "It costs you the early start." : "When you open them, there are fewer seats left than there were."}`;
+}
 
 export type Story = { scenes: Record<string, Scene>; endings: Record<string, Ending>; start: string };
 
@@ -18,7 +30,7 @@ export const countWords = (t: string) => (t.match(/\S+/g) ?? []).length;
 
 export function newGame(home: Home, seed: number, story: Story): State {
   return enter({
-    version: 1, seed, home, airline: "peachline", hub: "dtw", legs: [], money: 1000, spirits: 60, job: 45, family: 50,
+    version: 1, seed, home, airline: "peachline", hub: "dtw", legs: [], money: 800, spirits: 60, job: 45, family: 50,
     slot: 0, lost: 0, refund: 0, fare: 0, flags: ["miles"], facts: [], scene: story.start, outcome: "",
     steps: 0, words: 0, rewinds: 0, snapshot: null,
   }, story);
@@ -46,7 +58,7 @@ function enter(s: State, story: Story): State {
     const facts = typeof scene.facts === "function" ? scene.facts(s) : scene.facts ?? [];
     s.facts = [...new Set([...s.facts, ...facts])];
   } else if (ending) {
-    text += ` ${ending.title} ${val(ending.text, s)}`;
+    text += ` ${val(ending.title, s)} ${val(ending.text, s)}`;
   } else {
     throw new Error(`unknown scene ${s.scene}`);
   }
@@ -71,14 +83,9 @@ export function choose(prev: State, choiceId: string, story: Story): State {
   s.flags = [...new Set([...s.flags, ...(fx.flags ?? [])])];
   s.facts = [...new Set([...s.facts, ...(choice.facts ?? [])])];
   choice.apply?.(s);
-  s.outcome = val(choice.out ?? "", s);
+  const slept = s.spirits === 0 ? nap(s) : ""; // Before the text, which may depend on the seat it cost.
+  s.outcome = `${val(choice.out ?? "", s)} ${slept}`.trim();
   s.steps++;
-
-  if (s.spirits === 0) { // R-07
-    s.spirits = 35;
-    s.slot++;
-    s.outcome = `${s.outcome} ${NAP}`.trim();
-  }
 
   s.scene = val(choice.to, s);
   if (choice.warn) s.snapshot = { ...prev, snapshot: null }; // R-12
@@ -97,12 +104,17 @@ export function arrivalHour(s: State): number {
   const landed = [13, 15, 17][Math.min(Math.max(s.slot, 0), 2)];
   return landed + { atl: 0, buf: 0.5, tvc: 1 }[s.home] + s.lost;
 }
-export const onTime = (s: State) => s.slot < 3 && arrivalHour(s) <= CURTAIN;
+export const onTime = (s: State) => !stuck(s) && arrivalHour(s) <= CURTAIN;
 /** R-14: how the ending's last lines read. */
 export const familyMood = (s: State) => (s.family >= 65 ? "close" : s.family >= 35 ? "strained" : "distant");
 /** R-18: calm and hopeful enough that people go out of their way for you. */
 export const upbeat = (s: State) => s.spirits >= 65;
-export const stuck = (s: State) => s.slot >= 3;
+/** No seat home until the 25th. With a rental car you don't need one. */
+export const stuck = (s: State) => s.slot >= 3 && !has(s, "drive");
+
+/** Work came first so often that it follows you to the church, and you miss June's line (R-36). */
+export const workFirst = (s: State) => !has(s, "laidoff") && !has(s, "quit")
+  && ["w_sync", "w_mail", "w_hub", "wrote", "covered"].filter((f) => has(s, f)).length >= 3;
 
 /** The good endings: in the church for the pageant, whatever happened at work (R-04, R-17). */
 export const GOOD_ENDINGS = ["front_row", "laid_landed", "quit", "chip"];

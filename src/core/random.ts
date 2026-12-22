@@ -11,6 +11,9 @@ export function mulberry32(seed: number): () => number {
 }
 
 /** Pick one item from a list, the same one every time for the same seed and salt. */
+/** Consecutive games have consecutive seeds, so the next game always reads a different one (R-34). */
+export const variant = <T>(items: readonly T[], seed: number): T => items[Math.abs(seed) % items.length];
+
 export function pick<T>(items: readonly T[], seed: number, salt: number): T {
   return items[Math.floor(mulberry32(seed + salt * 7919)() * items.length)];
 }

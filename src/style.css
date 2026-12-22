@@ -56,7 +56,10 @@ button, a, textarea { touch-action: manipulation; }
 .secondary { color: var(--ink); background: none; border: 1.5px solid var(--edge); }
 .actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0 14px; }
 .actions button { flex: 1 1 200px; }
-main > .primary { width: 100%; }
+main > .primary, .wide { width: 100%; }
+.bar + main > h1:first-child { margin-top: 20px; }
+.ending { padding: 10px; }
+.ending .art { flex: none; width: 112px; margin: 0; border-radius: 8px; }
 
 .said textarea { width: 100%; padding: 12px; font: inherit; color: var(--ink); background: var(--card); border: 1.5px solid var(--edge); border-radius: 12px; }
 .fact { padding: 14px 0 0; border-top: 1px solid var(--line); }
