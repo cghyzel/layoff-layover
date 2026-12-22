@@ -14,7 +14,7 @@ const morning = (s: State) => {
 };
 const withNews = (out: string) => (s: State) => out + (has(s, "lied") ? LIED : "");
 
-const JUNE_NOTE = "Under it, unplayed, is a voice message from June: twenty-two seconds.";
+const JUNE_NOTE = "There's also a voice message from June, unplayed: twenty-two seconds.";
 
 export const act4: Scene[] = [
   {
@@ -22,22 +22,22 @@ export const act4: Scene[] = [
     art: "verdict", night: true,
     time: "Wed, Dec 23 · 5:02 pm, Pacific",
     title: "The list",
-    text: `Your phone buzzes. It's Dana. “You're staying. I wanted you to hear it from a person.”\n\nIn the team chat, nine names go gray, one after another. One of them is on her honeymoon.\n\nYou wait to feel lucky. ${JUNE_NOTE}`,
+    text: `Your phone buzzes. It's Dana. “You're okay. Can't talk, still making calls.”\n\nIn the team chat, nine names go gray, one after another. One of them is on her honeymoon.\n\n${JUNE_NOTE}`,
     choices: [
       {
         id: "sam", label: "Call Sam before you answer anyone",
         fx: { family: 10, spirits: 5, job: -5 },
-        out: "She's glad, and then she's quiet. You play June's message together. “Fear NOT! … FEAR not! … Mama, is it still on?” Then, very small: “Fear not.” You play it twice. Dana's “you there?” can wait.",
+        out: "“Oh, thank God,” says Sam. You play June's message together. “Fear NOT! … FEAR not! … Mama, is it still on?” You play it twice. Dana's “you there?” can wait.",
         to: "overnight",
       },
       {
         id: "cover", label: "Tell Dana you'll cover for the people who left",
         fx: { job: 20, family: -15, spirits: -10 },
-        out: "Dana sends a heart. By nine you have three other people's inboxes. At midnight June's message is still unplayed.",
+        out: "Dana sends a heart. By nine you have three other people's inboxes. By eleven June's message is still unplayed.",
         to: "overnight",
       },
       {
-        id: "resign", label: "Resign, kindly, in two sentences",
+        id: "resign", label: "Resign",
         fx: { job: -100, spirits: 15, family: 5, flags: ["quit"] },
         out: "“Thank you for having me. I'm going home now.” You take out an exclamation mark, send it, and call Sam. “Okay,” she says. Then, “Okay!” You play June's message. “Fear NOT!”",
         to: "overnight",
@@ -50,24 +50,24 @@ export const act4: Scene[] = [
     art: "verdict", night: true,
     time: "Wed, Dec 23 · 5:02 pm, Pacific",
     title: "The list",
-    text: `Your phone buzzes. It's a video, forty-one seconds long, with music. “Hi, FIRST NAME,” says a man in a very good sweater. “Today we're saying thank you, and goodbye, to your role.”\n\nIt ends, and offers to play again.\n\n${JUNE_NOTE}`,
+    text: `Your phone buzzes. It's a video, forty-one seconds long, with music. “Hi,” says a man in a very good sweater. “If you're watching this, your role has been impacted.”\n\n${JUNE_NOTE}`,
     choices: [
       {
         id: "tell", label: "Call Sam and tell her straight",
         fx: { family: 15, spirits: -5, flags: ["laidoff"] },
-        out: "“Okay.” A long breath. “Okay. Did you eat anything?” Neither of you fixes it. She stays on while you play June's message. “Fear NOT! … FEAR not! … Mama, is it still on?” Then, very small: “Fear not.”",
+        out: "“Okay.” A long breath. “Okay. Did you eat anything?” She stays on while you play June's message. “Fear NOT! … FEAR not! … Mama, is it still on?”",
         to: "overnight",
       },
       {
         id: "hide", label: "“All quiet here.” Let her sleep, and tell her later.",
         fx: { family: -5, spirits: -5, flags: ["laidoff", "lied"] },
-        out: "“Good,” says Sam. “One quiet thing.” She sounds so relieved that you nearly tell her then. You listen to June's message by yourself.",
+        out: "“Good,” says Sam. “Okay. Good.” She sounds so relieved that you nearly tell her then. You listen to June's message by yourself.",
         to: "overnight",
       },
       {
         id: "ask", earned: true, when: upbeat, label: "Call Dana. Ask when the insurance ends, and who can approve more weeks.",
         fx: { money: 500, spirits: 5, family: 10, flags: ["laidoff"] },
-        out: "“Nobody else asked,” says Dana. “Hold on.” You get insurance through January, which covers June's ear, and $500 more. Then you tell Sam all of it, and play June's message together, twice.",
+        out: "“Hold on,” says Dana. She's back in ten minutes. You get insurance through January, which covers June's ear, and $500 more. Then you tell Sam all of it, and play June's message together, twice.",
         to: "overnight",
       },
     ],
@@ -77,18 +77,18 @@ export const act4: Scene[] = [
     id: "overnight",
     art: "floor", night: true,
     time: "Wed, Dec 23 · 11:20 pm",
-    title: "The night watch",
+    title: "Overnight",
     text: (s) =>
-      `The cots ran out at nine. Strangers pass crackers down the row, and somebody else's parka lands on your knees. The first free hotel room in the city went to the couple with the baby. Nobody in line said a word about it.\n\n` +
+      `The cots have run out. Strangers pass crackers down the row, and somebody else's parka lands on your knees. The first open hotel room in the city went to the couple with the baby. One man in line sighed, but quietly.\n\n` +
       (ord(s)
-        ? "Walt's flight never left. He has found the airport chapel, which is warm, and is telling people about it one at a time, like a secret."
-        : "Ms. Loretta never got out either. She's by the stopped tram with her hat off, humming the bottom half of a carol, waiting for someone to supply the top.") +
-      "\n\nYour screen glows. “What does being tired feel like?” asks Chip.",
+        ? "Walt's flight never left. He has found the airport chapel, which is warm, and keeps coming back to tell people."
+        : "Ms. Loretta never got out either. She's by the stopped tram with her hat off, humming the alto part of a carol.") +
+      "\n\n“You seem busy!” writes Chip. “Shall I block out some time for rest?”",
     choices: [
       {
-        id: "hotel", cost: 160, label: "Take the second free hotel room",
+        id: "hotel", cost: 160, label: "Take the second hotel room",
         fx: { spirits: 15, flags: ["hotel"] },
-        out: "A bed, a shower, and a door that shuts. “It feels like this stopping,” you write to Chip.",
+        out: "A bed, a shower, and a door that shuts.",
         to: "watch",
       },
       {
@@ -101,7 +101,7 @@ export const act4: Scene[] = [
       {
         id: "floor", label: "Stay on the floor with everyone else",
         fx: { spirits: -5 },
-        out: "Your back objects. In the dark a man you've never met spreads his coat over your feet, thinking you're asleep. “It feels like needing somebody else's coat,” you write to Chip.",
+        out: "Your back objects. In the dark a man you've never met spreads his coat over your feet, thinking you're asleep.",
         to: "watch",
       },
       {
@@ -109,8 +109,8 @@ export const act4: Scene[] = [
         label: (s) => (ord(s) ? "Go and sit up with Walt in the chapel" : "Go and sing the tune for Ms. Loretta"),
         fx: { spirits: 15, family: 5 },
         out: (s) => ord(s)
-          ? "Eleven people, one radiator, soup in paper cups. A pilot is asleep on a kneeler. Nobody preaches. Walt turns the heat up."
-          : "You aren't good. It doesn't matter. “I only know the part underneath,” she says, and it holds you up. By the second verse there are forty of you. Somebody brings soup.",
+          ? "A dozen people, one radiator, soup in paper cups. A pilot is asleep on a kneeler. Walt has found the thermostat."
+          : "“You're flat,” says Ms. Loretta, and keeps going. By the second verse there are six of you, one of them good. Somebody brings soup.",
         to: "watch",
       },
     ],
@@ -123,13 +123,13 @@ export const act4: Scene[] = [
     text: (s) =>
       (inHotel(s) && employed(s)
         ? "You can't sleep, so you go down to the bar for a glass of water. Jordan from your team is there, stranded too. You run Jordan's reviews. It's late, Jordan is being polite, and you've had a drink you didn't need.\n\n"
-        : inHotel(s) ? "You lie there in the quiet you paid for, wide awake.\n\n" : "Everyone near you is asleep, or pretending to be, as a courtesy.\n\n") +
-      "Chip writes: “I have been thinking about the hug.” Three dots come up, and go away again.\n\nThen the phone lights up. It's Sam. She's on the edge of June's bed. The fever's coming down. “I can't sleep either,” she says. “You don't have to say anything good. Just stay on.”",
+        : inHotel(s) ? "You lie there in the quiet you paid for, wide awake.\n\n" : "Everyone near you is asleep, or pretending to be.\n\n") +
+      "“Following up on June's question about hugs,” writes Chip. “I can send an e-card!”\n\nThen the phone rings. It's Sam, on the edge of June's bed. The fever's coming down. “Are you up?” she says. “I can't sleep.”",
     choices: [
       {
         id: "listen", label: "Just listen",
         fx: { family: 15, spirits: 5 }, apply: morning,
-        out: withNews("The furnace. The fever. Twelve days of being the only one who hears it. You fix nothing. After a while the words get further apart, and then it's only breathing, with the line open."),
+        out: withNews("The furnace. The fever. The car seat, which she's washed twice. After a while the words get further apart, and then she's asleep, with the line open."),
         to: toMorning,
       },
       {
@@ -156,12 +156,12 @@ export const act4: Scene[] = [
     art: "bar", night: true,
     time: "Thu, Dec 24 · 1:15 am",
     title: "You do my review",
-    text: "Jordan has gone very still. “You do my review,” Jordan says. It isn't an invitation. It's a person working out what it will cost to say no.\n\nOn the bar, your phone lights up. It's the picture you have for Sam, the one from the lake.",
+    text: "Jordan has gone very still. “You do my review,” Jordan says.\n\nOn the bar, your phone lights up. It's the picture you have for Sam, the one from the lake.",
     choices: [
       {
         id: "leave", label: "Apologize, leave, and call Sam back from the hallway",
         fx: { spirits: -15, family: 5 }, apply: morning,
-        out: withNews("Jordan nods, and doesn't make it easier for you, and shouldn't. Sam picks up on the first ring. You listen."),
+        out: withNews("Jordan nods, and goes. Sam picks up on the first ring. You listen."),
         to: toMorning,
       },
       {

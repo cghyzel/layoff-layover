@@ -53,6 +53,8 @@ EARS form. Each requirement has a stable ID; tests are named `R-xx: …`, and an
 
 ## Cities
 - **R-30** Every airport on a route SHALL have its own backdrop, based on real photos listed in `art-references.md`.
+- **R-32** Story text SHALL be plain: Chip never talks about its own feelings, June sounds like a four-year-old, locals
+  are busy with their own lives, and no line explains what the scene means.
 - **R-31** Every city SHALL have a scene with a local character and at least two cultural details.
 
 ## Tone

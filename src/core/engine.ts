@@ -5,7 +5,7 @@ export const CURTAIN = 18;
 export const LAYOFF_LINE = 50;
 export const WORDS_PER_MINUTE = 230;
 export const SECONDS_PER_CHOICE = 6;
-const NAP = "Then your body files its own out-of-office. You wake up hours later on your own coat, and one flight further back.";
+const NAP = "Then you fall asleep sitting up. You wake hours later, one flight further back.";
 
 export type Story = { scenes: Record<string, Scene>; endings: Record<string, Ending>; start: string };
 

@@ -8,6 +8,7 @@ What a test can't judge. Tick each one before publishing; note the date and anyt
 - [ ] R-16 Sam is a person with her own bad week, and June is never in real danger.
 - [ ] R-26 No cheerful choice that ignores what Sam says is rewarded.
 - [ ] R-27 The Incarnation motif is shown, never explained before the pageant, and never the joke.
+- [ ] R-32 Read a whole game aloud: nothing sounds like a greeting card, a sermon or a slogan.
 - [ ] R-31 Every city has a local character and two or more cultural details.
 - [ ] R-40 Every scene, ending and picture stays PG-13.
 

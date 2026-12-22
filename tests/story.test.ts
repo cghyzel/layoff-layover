@@ -135,7 +135,7 @@ describe("family and tone", () => {
     expect(text("second")).toContain("He came Himself");
     expect(text("sync")).toContain("hug people");
     expect(text("noroom")).toMatch(/hotels are full/);
-    expect(text("overnight")).toContain("being tired feel like");
+    expect(text("overnight")).toContain("somebody else's parka");
     for (const id of GOOD_ENDINGS) expect(val(story.endings[id].text, base("buf"))).toContain("Emmanuel");
   });
 });

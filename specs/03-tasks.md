@@ -7,7 +7,7 @@
 - [x] T-05 Screen, saves and sharing — R-41, R-50 – R-63
 - [x] T-06 Cartoon art — R-30, R-61
 - [ ] T-07 Walk `manual-checks.md`
-- [ ] T-08 Publish and add the card to cghyzel.github.io — R-70, R-71
+- [x] T-08 Publish and add the card to cghyzel.github.io — R-70, R-71
 
 ## Decisions log
 | Area | Decision | Why |
@@ -36,4 +36,5 @@
 | Screen | “Good spirits” label and results table removed | Owner wants it to feel less like a game. The ending text already says whether you made the pageant. |
 | Facts | Each of the 13 endings has its own true story; the rest of the trip's are folded away | Owner wants “What really happened” to be specific to the ending. |
 | Facts | On-time figures not used for “Folded wings” | The government's data site was down on the day, so the note uses the rule on delays instead. |
+| Voice | Rewritten after six playtests to be plainer (R-32): Chip has no inner life, June wants ordinary things, locals have their own problems, and most closing one-liners are cut. June now says “You came” | Owner wants it less cringe. |
 | Scope | No sound, offline install or animated card clip in v1 | Live by Christmas Eve. |

@@ -28,13 +28,13 @@ Vite, TypeScript and Vitest, no framework, no runtime dependencies. Same palette
 |---|---|
 | **At the pageant: the good endings** | |
 | You quit first | On time, kept your job, then resigned |
-| Laid off, landed | On time, laid off |
+| Laid off, and home | On time, laid off |
 | Chip gets laid off | On time, employed, taught Chip well and let it write your case |
 | Front row | On time, employed |
 | **Missed it** | |
 | Christmas at the gate | No flight until Dec 25 |
-| Out of office, permanently | Late, laid off |
-| Head of Human Things | Late, employed, job security 85 or more: the promotion you missed it for |
+| Laid off, and late | Late, laid off |
+| Promoted | Late, employed, job security 85 or more: the promotion you missed it for |
 | Folded wings | Late, otherwise |
 
 Every ending closes with lines for a close, strained or distant family (R-14), and remembers a promise made to June.
@@ -46,9 +46,9 @@ delegated. Chip is the foil: helpful, everywhere at once, and never actually the
 | Act | Image | Where every player meets it |
 |---|---|---|
 | 1 | The empty manger | June: “He came Himself. He didn't just call. Are you coming yourself?” |
-| 2 | Body and stand-in | Chip can be in every room and has never been in one; June: “Then how does it hug people?” |
-| 3 | No room at the inn | Storm, full hotels, a couple with a newborn at the gate; Sam: “I don't need it fixed. I need you here.” |
-| 4 | The night watch | Strangers sharing coats, food and floor in the dark; Chip asks what being tired feels like |
+| 2 | Body and stand-in | Chip can be in any number of meetings at once; June: “How does it hug people?” “Great question!” |
+| 3 | No room at the inn | Storm, full hotels, a couple with a newborn at the gate; Sam: “Don't find anything. Just stay on.” |
+| 4 | The night watch | Strangers sharing coats, food and floor in the dark; Chip offers to send an e-card |
 | 5 | God with us | June lays the baby in the manger; “Emmanuel” is said aloud; you, cold and rumpled, are there |
 
 The pageant belongs to the whole Sunday school: June is one angel in a row of them, and Mary lays the baby in the manger.

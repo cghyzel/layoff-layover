@@ -7,7 +7,7 @@ const rerouted = (s: State) => has(s, "nonstop") || has(s, "hidden");
 const CHATS = [
   {
     fact: "mergers",
-    text: "Your seatmate, a retired mechanic, has the year's gossip: one small airline bought another in May, a blue one keeps failing to sell itself, and two giants supposedly talked about merging. “By 2030,” he says, “there'll be one airline, and it'll be out of pretzels.”",
+    text: "Your seatmate, a retired mechanic, has the year's gossip: one small airline bought another in May, a blue one keeps failing to sell itself, and two giants supposedly talked about merging. He tells you all this with his eyes shut.",
   },
   {
     fact: "shutdown",
@@ -15,7 +15,7 @@ const CHATS = [
   },
   {
     fact: "southwest",
-    text: "Your seatmate misses the old days, when one airline let you sit anywhere and check two bags free. It ended both. “I used to have a system,” he says, staring at his assigned middle seat the way sailors stare at the sea.",
+    text: "Your seatmate misses the old days, when one airline let you sit anywhere and check two bags free. It ended both. “I used to have a system,” he says, with his bag on his lap.",
   },
 ];
 const chat = (s: State) => pick(CHATS, s.seed, 1);
@@ -27,7 +27,7 @@ export const act2: Scene[] = [
     time: "Wed, Dec 23 · 6:30 am",
     title: "Two calls at once",
     text: (s) =>
-      `San Francisco airport, eleven AI billboards later. Teo, at the coffee cart, hears where you're headed and gives you a whole sourdough loaf. “Nobody's sorry to see a person with bread.”\n\nYour manager, Dana, sends the four worst words in English: “quick sync? 5 min.”\n\nThen the phone lights up with June's face, much too close. ${has(s, "promised") ? "“Mama said there's one link after today,” she says." : "“Are you on the plane yet?” she says."} She's wearing the wings and a tinsel halo. Behind her, Sam is holding a thermometer and mouthing, “Do you have a minute?”\n\nChip pops up. “I can be in the sync as you! I can be in every room at once. I have never been in a room.”\n\nJune frowns. “Then how does it hug people?”\n\nFor almost a full second, Chip has no answer.`,
+      `San Francisco airport, before sunrise. Teo, at the coffee cart, hands you yesterday's sourdough with your coffee. “It's free. Don't check it,” he says, already on the next person.\n\nYour manager, Dana, writes: “quick sync? ohio reminders are broken”\n\nThen the phone lights up with June's face, much too close. ${has(s, "promised") ? "“Mama said there's one link after today,” she says." : "“Are you on the plane yet?” she says."} She's wearing the wings and a tinsel halo. Behind her, Sam is squinting at a thermometer. “A hundred and one,” she says. “Or this is the bad one.”\n\nChip pops up. “I can join as you! I can be in any number of meetings at once.”\n\n“Is that a robot?” says June. “How does it hug people?”\n\n“Great question!” writes Chip.`,
     choices: [
       {
         id: "take", label: "“I have to work, bug.” Take Dana's call.",
@@ -37,7 +37,7 @@ export const act2: Scene[] = [
       {
         id: "june", label: "Decline the sync and watch the angel rehearse",
         fx: { job: -10, spirits: 5, family: 15 },
-        out: "“FEAR NOT!” June yells, and a man at the next gate drops his bagel. Sam laughs for the first time in days. Dana sends a thumbs-up, which you study for some time.", to: gateScene,
+        out: "“FEAR NOT!” June yells, and a man at the next gate drops his bagel. Sam laughs. Dana sends a thumbs-up, which you study for some time.", to: gateScene,
       },
       {
         id: "chip", label: "Send Chip to the sync, and stay with June",
@@ -52,7 +52,7 @@ export const act2: Scene[] = [
     time: "Wed, Dec 23 · 6:55 am",
     title: "Six seats short",
     text: (s) =>
-      `“Good morning, ${airline(s)} is looking for volunteers.” They've sold more seats than the plane has. There is, in short, no room. The first offer is a $300 travel voucher and a later flight.\n\nA woman in a pilot's jacket, off duty and unimpressed, leans over. “Never take the first one. And ask for a card, not a voucher. Vouchers expire. So do people's plans.”`,
+      `“Good morning, ${airline(s)} is looking for volunteers.” They've sold more seats than the plane has. The first offer is a $300 travel voucher and a later flight.\n\nA woman in a pilot's jacket, off duty and unimpressed, leans over. “Never take the first one. And ask for a card, not a voucher. Vouchers expire.”`,
     choices: [
       {
         id: "first", label: "Take the $300 voucher",
@@ -62,16 +62,16 @@ export const act2: Scene[] = [
       {
         id: "hold", label: "Hold out, and ask for a cash card",
         fx: { money: 600, slot: 1, spirits: -5 },
-        out: "At $600, on a real cash card, you raise your hand like you're winning an auction. The next flight is later, and so is the rest of your trip.", to: "cabin",
+        out: "At $600, on a real cash card, you raise your hand. The next flight is later, and so is the rest of your trip.", to: "cabin",
       },
       {
-        id: "kind", earned: true, when: upbeat, label: "Help the agent find volunteers. You've got a good story and a loud voice.",
+        id: "kind", earned: true, when: upbeat, label: "Help the agent find volunteers",
         fx: { spirits: 5, money: 100 },
         out: "You tell the whole gate about June and the angel wings. Six hands go up. The agent slips you a $100 card, and you keep your seat.", to: "cabin",
       },
       {
-        id: "stay", label: "Keep your seat. There's an angel to see tomorrow at six.",
-        out: "You sit down in 31E and hold both armrests with quiet authority.", to: "cabin",
+        id: "stay", label: "Keep your seat",
+        out: "You keep 31E. It's a middle seat.", to: "cabin",
       },
     ],
     facts: ["bump"],
@@ -80,24 +80,24 @@ export const act2: Scene[] = [
     id: "reroute",
     art: "sfo",
     time: "Wed, Dec 23 · 6:55 am",
-    title: "Your trip has been improved",
+    title: "A change of plans",
     text: (s) => has(s, "hidden")
-      ? "The board flips to CANCELLED. Peachline has kindly rebooked you to Orlando by way of its other hub, Detroit. Your clever ticket no longer goes anywhere near Atlanta.\n\nThe gate agent, Marguerite, has thirty years in and reading glasses on a chain. “So you're going to Orlando,” she says. She knows. She has always known."
+      ? "The board flips to CANCELLED. Peachline has rebooked you to Orlando by way of its other hub, Detroit. Your clever ticket no longer goes anywhere near Atlanta.\n\nThe gate agent, Marguerite, has thirty years in and reading glasses on a chain. “So you're going to Orlando,” she says. She knows."
       : "The board flips to CANCELLED: no crew. Peachline's app has already moved you to its other hub, Detroit, with a connection to Atlanta.\n\nThe gate agent, Marguerite, has thirty years in and reading glasses on a chain. “I can leave it, or I can try something, hon. But the next nonstop is full, and so is the one after that.”",
     choices: [
       {
-        id: "accept", when: (s) => !has(s, "hidden"), label: "Take Detroit. Moving beats waiting.",
+        id: "accept", when: (s) => !has(s, "hidden"), label: "Take Detroit",
         out: "You're on the plane before the line at the desk has moved at all.", to: "cabin", apply: viaDetroit,
       },
       {
         id: "kind", earned: true, when: (s) => !has(s, "hidden") && upbeat(s), label: "Smile. “Detroit sounds great. How's your morning going?”",
         fx: { spirits: 5, money: 100 }, apply: viaDetroit,
-        out: "“First person to ask me that today.” Marguerite finds you a window seat and a $100 card for the trouble. You hadn't known there was one.", to: "cabin",
+        out: "“Long,” says Marguerite. She finds you a window seat, and a $100 card for the trouble.", to: "cabin",
       },
       {
         id: "wait", when: (s) => !has(s, "hidden"), label: "Stand by for the nonstop anyway",
         fx: { slot: 1, spirits: -10 }, apply: viaDetroit,
-        out: "You are number 41 on the list. At noon you give up and take Detroit, one flight behind yourself.", to: "cabin",
+        out: "You are number 41 on the list. By half past seven you give up and take Detroit, one flight behind yourself.", to: "cabin",
       },
       {
         id: "confess", when: (s) => has(s, "hidden"), cost: 150, label: "Confess, and pay the difference for Atlanta",
@@ -106,12 +106,12 @@ export const act2: Scene[] = [
       {
         id: "kind", earned: true, when: (s) => has(s, "hidden") && upbeat(s), label: "Laugh. “You got me. How's your morning going?”",
         fx: { spirits: 5 }, apply: viaDetroit,
-        out: "Marguerite looks at you over her glasses. “First person to ask me that today.” Some typing. “Storm waiver covers a change of city. Atlanta, through Detroit, no charge. Don't do it again.”", to: "cabin",
+        out: "“Long,” says Marguerite, over her glasses. She types for a while. “Storm waiver covers a change of city. Atlanta, through Detroit, no charge. Don't do it again.”", to: "cabin",
       },
       {
         id: "improvise", when: (s) => has(s, "hidden"), label: "Say nothing. Fly to Detroit and improvise.",
         fx: { slot: 1, spirits: -10 }, apply: viaDetroit,
-        out: "In the air you message the airline. The storm waiver lets them switch you to Atlanta for free, on a later flight. Luck, not genius.", to: "cabin",
+        out: "In the air you message the airline. The storm waiver lets them switch you to Atlanta for free, on a later flight.", to: "cabin",
       },
     ],
     facts: (s) => (has(s, "hidden") ? ["hiddencity", "hubs"] : ["hubs"]),
@@ -129,7 +129,7 @@ export const act2: Scene[] = [
       },
       {
         id: "nap", label: "Close your eyes",
-        fx: { spirits: 10 }, out: "You wake with a pretzel on your chest, placed there gently, like a medal.", to: hubScene, facts: ["powerbank"],
+        fx: { spirits: 10 }, out: "You wake up with a bag of pretzels on your chest.", to: hubScene, facts: ["powerbank"],
       },
       {
         id: "vape", warn: true, label: "Slip into the lavatory with the vape",
@@ -144,7 +144,7 @@ export const act2: Scene[] = [
     time: "Wed, Dec 23 · in the air, in trouble",
     title: "Occupied",
     text:
-      "Knock, knock. “This is the flight attendant. I need you to open the door and hand me whatever that is.” Her voice is calm in the way of someone who has done this before.\n\nThe sign by the mirror mentions federal law and the smoke detector. There's also a roll of paper towels, and you have a terrible idea.",
+      "Knock, knock. “This is the flight attendant. I need you to open the door and hand me whatever that is.” She sounds as if she's done this before.\n\nThe sign by the mirror mentions federal law and the smoke detector. There's also a roll of paper towels, and you have a terrible idea.",
     choices: [
       {
         id: "open", label: "Open the door and hand it over",
