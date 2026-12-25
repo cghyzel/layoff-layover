@@ -47,7 +47,7 @@ export const act2: Scene[] = [
       {
         id: "june", label: "Decline the sync",
         fx: { job: -10, spirits: 5, family: 15 },
-        out: "“FEAR NOT!” June yells, and a man at the next gate drops his bagel. Sam laughs. Dana sends a thumbs-up, which you study for some time.", to: gateScene,
+        out: "“DO NOT BE AFRAID!” June yells, and a man at the next gate drops his bagel. Sam laughs. Dana sends a thumbs-up, which you study for some time.", to: gateScene,
       },
       {
         id: "chip", label: "Send Chip to the sync, and stay with June",

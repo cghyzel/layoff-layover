@@ -24,7 +24,7 @@ function callChoices(home: Home, truth: string, practise: string, ring: string):
       out: "June cheers, and you hear her tell a shepherd. Sam takes the phone. “Did you just promise her?”", to: `last_${home}`,
     },
     {
-      id: "practise", earned: true, when: upbeat, label: "Practice “Fear not!” with her, out loud",
+      id: "practise", earned: true, when: upbeat, label: "Practice “Do not be afraid!” with her, out loud",
       fx: { family: 15, spirits: 10 }, out: practise, to: `last_${home}`,
     },
     {
@@ -50,7 +50,7 @@ export const act5: Scene[] = [
       `Atlanta. You squeeze onto the Plane Train beside Cedric, who pushes wheelchairs here and is arguing on the phone. “I was the front last year,” he says. His church's pageant is tonight, and he's the back half of the camel. The whole car smells of somebody's lemon pepper wings.\n\nTwo stops from the exit, June calls. She's at the church for rehearsal, wings on, ear better. “I have Baby Jesus in my pocket, from my stable. I'm saving Him.” Then: “Are you in the car?”`,
     choices: callChoices("atl",
       "She announces this to the whole church hall. Sam takes the phone. “Go out on the north side,” she says. “The south curb's a parking lot.”",
-      "“FEAR NOT!” you yell, and a man takes out his earbuds. “He was a little scared,” says June, satisfied.",
+      "“DO NOT BE AFRAID!” you yell, and a man takes out his earbuds. “He was a little scared,” says June, satisfied.",
       "You take the escalator two steps at a time. The voicemail is a church piano, and June breathing, and then, “I pressed the wrong one, Mama.”"),
   },
   {
@@ -191,7 +191,7 @@ export const act5: Scene[] = [
       {
         id: "play", when: (s) => has(s, "unplayed"), label: "Play June's message first",
         fx: { family: 10, spirits: 5 }, apply: (s) => { s.flags = s.flags.filter((f) => f !== "unplayed"); },
-        out: "“Fear NOT! … FEAR not! … Mama, is it still on?” Twenty-two seconds. Then you set the phone up where the whole row can see.", to: arrive,
+        out: "“Do NOT be afraid! … Do not be aFRAID! … Mama, is it still on?” Twenty-two seconds. Then you set the phone up where the whole row can see.", to: arrive,
       },
       {
         id: "alone", label: "Watch it by yourself, with the sound low",

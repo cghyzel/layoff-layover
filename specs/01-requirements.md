@@ -82,6 +82,8 @@ EARS form. Each requirement has a stable ID; tests are named `R-xx: …`, and an
   ending, as it went on their latest trip there, without touching a game in progress.
 - **R-56** WHEN the story ends, THE GAME SHALL offer a shareable result that ends with the game's address, and fall back
   to text to copy by hand.
+- **R-58** The angel's words SHALL be those of Luke 2:10, and the pastor's those of Matthew 1:23, in the New King James
+  Version.
 
 ## Accessibility
 - **R-60** THE GAME SHALL be playable with only a keyboard, with visible focus; number keys pick choices.

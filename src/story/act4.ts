@@ -67,7 +67,7 @@ export const act4: Scene[] = [
       {
         id: "sam", label: "Call Sam before you answer anyone",
         fx: { family: 10, spirits: 5, job: -5 },
-        out: "“Oh, thank God,” says Sam. You play June's message together. “Fear NOT! … FEAR not! … Mama, is it still on?” You play it twice. Dana's “you there?” can wait.",
+        out: "“Oh, thank God,” says Sam. You play June's message together. “Do NOT be afraid! … Do not be aFRAID! … Mama, is it still on?” You play it twice. Dana's “you there?” can wait.",
         to: "overnight",
       },
       {
@@ -79,7 +79,7 @@ export const act4: Scene[] = [
       {
         id: "resign", label: "Resign",
         fx: { job: -100, spirits: 15, family: 5, flags: ["quit"] },
-        out: "“Thank you for having me. I'm going home now.” You take out an exclamation mark, send it, and call Sam. “Okay,” she says. Then, “Okay!” You play June's message. “Fear NOT!”",
+        out: "“Thank you for having me. I'm going home now.” You take out an exclamation mark, send it, and call Sam. “Okay,” she says. Then, “Okay!” You play June's message. “Do NOT be afraid!”",
         to: "overnight",
       },
     ],
@@ -95,13 +95,13 @@ export const act4: Scene[] = [
       {
         id: "tell", label: "Call Sam and tell her straight",
         fx: { family: 15, spirits: -5, flags: ["laidoff"] },
-        out: "“Okay.” A long breath. “When did you know it might be you?” Tuesday, you tell her. “Okay. Did you eat anything?” She stays on while you play June's message. “Fear NOT! … FEAR not! … Mama, is it still on?”",
+        out: "“Okay.” A long breath. “When did you know it might be you?” Tuesday, you tell her. “Okay. Did you eat anything?” She stays on while you play June's message. “Do NOT be afraid! … Do not be aFRAID! … Mama, is it still on?”",
         to: "overnight",
       },
       {
         id: "hide", label: "“All quiet here.” Let her sleep, and tell her later.",
         fx: { family: -5, spirits: -5, flags: ["laidoff", "lied"] },
-        out: "“Good,” says Sam. “Okay. Good.” You nearly tell her then. You play June's message by yourself. “Fear NOT! … FEAR not! … Mama, is it still on?”",
+        out: "“Good,” says Sam. “Okay. Good.” You nearly tell her then. You play June's message by yourself. “Do NOT be afraid! … Do not be aFRAID! … Mama, is it still on?”",
         to: "overnight",
       },
       {

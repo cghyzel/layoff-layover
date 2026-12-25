@@ -19,7 +19,7 @@
 | Tone | The affair is a manager pursuing someone who reports to them; refused, off-screen, with consequences | PG-13, and never a joke at the other person's expense. |
 | Family | Sam (wife) and June (4) are at home and call in every act; a fourth meter, Family, and three versions of each ending's last lines | Owner wants emotional stakes. Calls were merged into existing scenes to keep the ten-minute length. |
 | Family | The deadline is June's pageant at six, not dinner | A thing June will remember is a stronger reason to hurry than a meal. |
-| Family | June is the pageant's angel; her one line is “Fear not!” | Owner's choice. The line doubles as the story's theme: everyone in it is afraid of losing something. |
+| Family | June is the pageant's angel; her one line is “Do not be afraid!” | Owner's choice. The line doubles as the story's theme: everyone in it is afraid of losing something. |
 | Endings | The good ending is being in the church for the pageant. Four of the eight get there; the promotion is one of the four that don't | Owner's choice. It settles what the player should want: work can go either way, but the pew is the point. |
 | Theme | Work shouldn't be the center of your life: work choices cost family or spirits | Owner's choice. |
 | Theme | Energy became Spirits, and high spirits unlock kinder, luckier choices | Owner wants staying cool and optimistic rewarded. Reusing a meter keeps the phone screen to four. |
@@ -45,4 +45,5 @@
 | Swarm | After 20 more playtests, some of them deliberately unreasonable: putting work first now costs you June's line in the pageant (R-36), money is tighter, late flights are explained, and more details rotate | “Choices mattered” was again the lowest score: 6.9 from the 13 reasonable players, 4.3 from the 7 unreasonable. Enjoyment was 8.2 and 6.3. |
 | Art | Repainted in the manner of 1940s travel posters, replacing the cartoon: no outlines, muted inks, natural proportions, one light with a hard shadow side. Reviewed by five critics | Owner's choice: more realistic. |
 | Endings | Found endings can be reopened, each with the player's own latest trip | Owner's request. Saves from before this keep their endings; those are shown with a plain version of the trip. |
+| Scripture | The angel speaks Luke 2:10 in the NKJV: June has “Do not be afraid”, and a bigger angel finishes the verse; the pastor reads Matthew 1:23 in the same translation (R-58) | Owner's request. “Fear not” is the King James wording. Checked on Bible Gateway, 2026-12-24. |
 | Scope | No sound, offline install or animated card clip in v1 | Live by Christmas Eve. |

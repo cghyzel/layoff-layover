@@ -145,9 +145,19 @@ describe("family and tone", () => {
     const busy = ["w_sync", "w_hub", "covered"];
     const text = val(story.endings.front_row.text, base("buf", { flags: busy }));
     expect(text).toContain("You missed it. I was loud.");
-    expect(text).not.toContain("FEAR NOT");
-    expect(val(story.endings.front_row.text, base("buf", { flags: busy.slice(1) }))).toContain("FEAR NOT");
+    expect(text).not.toContain("DO NOT BE AFRAID");
+    expect(val(story.endings.front_row.text, base("buf", { flags: busy.slice(1) }))).toContain("DO NOT BE AFRAID");
     expect(careful.some((r) => val(story.endings[r.end.scene].title, r.end) === "The last hymn")).toBe(true);
+  });
+  it("R-58: the angel speaks Luke 2:10 as the NKJV has it", () => {
+    const verse = "do not be afraid, for behold, i bring you good tidings of great joy which will be to all people.";
+    const [june, rest] = [verse.slice(0, 16), verse.slice(18)];
+    for (const home of HOMES) {
+      const text = val(story.endings.front_row.text, base(home)).toLowerCase();
+      expect(text).toContain(`“${june}!”`);
+      expect(text).toContain(`“${rest}”`);
+    }
+    for (const e of Object.values(story.endings)) expect(val(e.text, base("buf"))).not.toMatch(/fear not/i);
   });
   it("R-36: putting family first gets you there more often than putting work first", () => {
     const rate = (want: "family" | "job") => {
@@ -193,7 +203,7 @@ describe("family and tone", () => {
     expect(text("sync")).toContain("hug people");
     expect(text("noroom")).toMatch(/hotels are full/);
     expect(text("overnight")).toContain("somebody else's parka");
-    for (const id of GOOD_ENDINGS) expect(val(story.endings[id].text, base("buf"))).toContain("Emmanuel");
+    for (const id of GOOD_ENDINGS) expect(val(story.endings[id].text, base("buf"))).toContain("‘And they shall call His name Immanuel,’ which is translated, ‘God with us.’");
   });
 });
 

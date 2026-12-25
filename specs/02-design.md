@@ -50,7 +50,7 @@ delegated. Chip is the foil: helpful, everywhere at once, and never actually the
 | 2 | Body and stand-in | Chip can be in any number of meetings at once; June: “How does it hug people?” “Great question!” |
 | 3 | No room at the inn | Storm, full hotels, a couple with a newborn at the gate; Sam: “Don't find anything. Just stay on.” |
 | 4 | The night watch | Strangers sharing coats, food and floor in the dark; Chip offers to send an e-card |
-| 5 | God with us | June lays the baby in the manger; “Emmanuel” is said aloud; you, cold and rumpled, are there |
+| 5 | God with us | June lays the baby in the manger; “Immanuel” is said aloud; you, cold and rumpled, are there |
 
 The pageant belongs to the whole Sunday school: June is one angel in a row of them, and Mary lays the baby in the manger.
 June's own wooden baby, from the empty stable in act 1, waits in her pocket for you. If you miss the pageant, He is in her

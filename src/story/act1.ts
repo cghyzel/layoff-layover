@@ -37,7 +37,7 @@ export const act1: Scene[] = [
     time: "Tue, Dec 22 · 6:10 pm",
     title: "A helping hand",
     text: (s) =>
-      `Day eleven of a two-week “in-person sprint” in San Francisco. You run a small customer support team at Brightsprocket, which makes dental-reminder software.\n\nHome is ${CITY[s.home]}, with your wife, Sam, who teaches science three days a week, and June, who is four and an angel in the church pageant, at six on Christmas Eve. She has one line: “Fear not!”\n\nYour laptop chimes. “Hi! I'm Chip, your new AI teammate. Dana said you could use a hand while you're away, so I answered fourteen of your emails.” You check. They're good. One of them has a joke in it.\n\nUnderneath is an all-staff memo about layoffs. The list is final at five tomorrow, Pacific.`,
+      `Day eleven of a two-week “in-person sprint” in San Francisco. You run a small customer support team at Brightsprocket, which makes dental-reminder software.\n\nHome is ${CITY[s.home]}, with your wife, Sam, who teaches science three days a week, and June, who is four and an angel in the church pageant, at six on Christmas Eve. She has one line: “Do not be afraid!”\n\nYour laptop chimes. “Hi! I'm Chip, your new AI teammate. Dana said you could use a hand while you're away, so I answered fourteen of your emails.” You check. They're good. One of them has a joke in it.\n\nUnderneath is an all-staff memo about layoffs. The list is final at five tomorrow, Pacific.`,
     choices: [
       {
         id: "teach", label: "Walk Chip through your customers",

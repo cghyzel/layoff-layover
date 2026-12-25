@@ -4,7 +4,7 @@ Read this, then `specs/01-requirements.md`, and `src/story/act1.ts` and `src/sto
 
 ## What the story is about
 Work shouldn't be the center of your life. The good ending is being in the church pew, in person, when your four-year-old
-says "Fear not!" at the Christmas pageant (6 pm, Dec 24, 2026). Jobs come and go in this story; the pew is the point.
+says "Do not be afraid!" at the Christmas pageant (6 pm, Dec 24, 2026). Jobs come and go in this story; the pew is the point.
 Chasing work costs your wife and daughter something, shown in small concrete moments. Staying calm, kind and hopeful is
 rewarded, usually by strangers. Hope never means brushing Sam off: listening is what helps.
 
@@ -12,7 +12,7 @@ rewarded, usually by strangers. Hope never means brushing Sam off: listening is 
 - **You**: "you", present tense, never named or gendered. Day eleven of a two-week work trip in San Francisco.
 - **Sam**, your wife, at home. Eleven days alone with a sick child, a groaning furnace and no sleep. Dry, honest, on your
   side, running out. Never a nag, never a prize. She has her own bad week.
-- **June**, 4, the pageant angel: cardboard wings, tinsel halo, one line, "Fear not!". Literal, brave, funny without
+- **June**, 4, the pageant angel: cardboard wings, tinsel halo, one line, "Do not be afraid!". Literal, brave, funny without
   trying. Has an earache (a fever on Dec 23; fine by morning). Counting down on a paper chain. Her manger is empty until
   Christmas, "'cause He came Himself. He didn't just call. Are you coming yourself?"
 - **Chip**, Brightsprocket's AI teammate. Cheerful, helpful without being asked, never villainous, quietly wistful. "I can be
